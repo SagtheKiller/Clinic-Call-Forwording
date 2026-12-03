@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#060913" id="metaThemeColor" />
+  <meta name="theme-color" content="#02050c" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>ResearchAyu Call Forwarding Link | SAGAR VISHWAKARMA (IT Department)</title>
@@ -12,52 +12,68 @@
   <meta property="og:description" content="One-Tap Call Forwarding Control Panel for ResearchAyu Clinic Staff (8425861010)" />
   <meta property="og:type" content="website" />
   <style>
+    @property --border-angle {
+      syntax: "<angle>";
+      inherits: true;
+      initial-value: 0deg;
+    }
+
     :root {
-      --bg-base: #060913;
-      --bg-mesh-1: rgba(16, 185, 129, 0.22);
-      --bg-mesh-2: rgba(59, 130, 246, 0.25);
-      --bg-mesh-3: rgba(139, 92, 246, 0.16);
-      --grid-line: rgba(255, 255, 255, 0.03);
-      --glass-shell: rgba(13, 19, 34, 0.74);
-      --glass-card: rgba(24, 34, 56, 0.58);
-      --glass-card-strong: rgba(30, 41, 66, 0.78);
+      --bg-base: #02050c;
+      --orb-1: rgba(16, 185, 129, 0.34);
+      --orb-2: rgba(59, 130, 246, 0.38);
+      --orb-3: rgba(168, 85, 247, 0.28);
+      --grid-line: rgba(56, 189, 248, 0.035);
+      --glass-shell: rgba(8, 13, 26, 0.78);
+      --glass-card: rgba(16, 25, 46, 0.62);
+      --glass-card-hover: rgba(24, 37, 66, 0.82);
+      --glass-card-strong: rgba(28, 43, 76, 0.94);
       --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+      --track-recess: rgba(2, 5, 12, 0.62);
+      --track-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.55);
+      --spotlight-color: rgba(56, 189, 248, 0.09);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent-green: #10b981;
-      --accent-green-soft: rgba(16, 185, 129, 0.15);
-      --accent-green-glow: rgba(16, 185, 129, 0.38);
+      --accent-green-bright: #34d399;
+      --accent-green-soft: rgba(16, 185, 129, 0.16);
+      --accent-green-glow: rgba(16, 185, 129, 0.48);
       --accent-red: #f43f5e;
-      --accent-red-soft: rgba(244, 63, 94, 0.12);
+      --accent-red-soft: rgba(244, 63, 94, 0.14);
       --accent-blue: #3b82f6;
-      --accent-blue-soft: rgba(59, 130, 246, 0.14);
-      --pill-track: rgba(255, 255, 255, 0.05);
-      --shadow-shell: 0 28px 65px rgba(0, 0, 0, 0.65);
+      --accent-cyan: #38bdf8;
+      --accent-blue-soft: rgba(59, 130, 246, 0.18);
+      --shadow-shell: 0 40px 95px rgba(0, 0, 0, 0.86);
     }
 
     [data-theme="light"] {
-      --bg-base: #eef2ff;
-      --bg-mesh-1: rgba(16, 185, 129, 0.18);
-      --bg-mesh-2: rgba(59, 130, 246, 0.2);
-      --bg-mesh-3: rgba(99, 102, 241, 0.14);
-      --grid-line: rgba(15, 23, 42, 0.035);
-      --glass-shell: rgba(255, 255, 255, 0.82);
-      --glass-card: rgba(255, 255, 255, 0.72);
-      --glass-card-strong: rgba(255, 255, 255, 0.94);
-      --glass-border: rgba(15, 23, 42, 0.09);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --bg-base: #e2ebff;
+      --orb-1: rgba(16, 185, 129, 0.26);
+      --orb-2: rgba(59, 130, 246, 0.30);
+      --orb-3: rgba(139, 92, 246, 0.22);
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --glass-shell: rgba(255, 255, 255, 0.85);
+      --glass-card: rgba(255, 255, 255, 0.75);
+      --glass-card-hover: rgba(255, 255, 255, 0.95);
+      --glass-card-strong: rgba(255, 255, 255, 0.99);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+      --track-recess: rgba(15, 23, 42, 0.065);
+      --track-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.09);
+      --spotlight-color: rgba(59, 130, 246, 0.09);
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent-green: #059669;
-      --accent-green-soft: rgba(5, 150, 105, 0.12);
-      --accent-green-glow: rgba(5, 150, 105, 0.25);
+      --accent-green-bright: #047857;
+      --accent-green-soft: rgba(5, 150, 105, 0.13);
+      --accent-green-glow: rgba(5, 150, 105, 0.30);
       --accent-red: #e11d48;
-      --accent-red-soft: rgba(225, 29, 72, 0.09);
+      --accent-red-soft: rgba(225, 29, 72, 0.1);
       --accent-blue: #2563eb;
-      --accent-blue-soft: rgba(37, 99, 235, 0.1);
-      --pill-track: rgba(15, 23, 42, 0.055);
-      --shadow-shell: 0 24px 50px rgba(15, 23, 42, 0.12);
+      --accent-cyan: #0284c7;
+      --accent-blue-soft: rgba(37, 99, 235, 0.14);
+      --shadow-shell: 0 30px 70px rgba(15, 23, 42, 0.18);
     }
 
     * {
@@ -72,42 +88,137 @@
       min-height: 100vh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 10%, var(--bg-mesh-2), transparent 42%),
-        radial-gradient(circle at 88% 85%, var(--bg-mesh-1), transparent 45%),
-        radial-gradient(circle at 50% 45%, var(--bg-mesh-3), transparent 55%),
+        radial-gradient(ellipse at top, rgba(56, 189, 248, 0.14), transparent 58%),
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      background-size: 100% 100%, 26px 26px, 26px 26px;
       color: var(--text-main);
       display: flex;
       justify-content: center;
-      padding: 16px 14px 36px;
+      align-items: flex-start;
+      padding: 16px 14px 42px;
+      position: relative;
+      overflow-x: hidden;
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    .app-shell {
+    /* Ambient Floating Aurora */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.94;
+      animation: floatOrb 15s ease-in-out infinite alternate;
+    }
+
+    .orb-a {
+      width: 320px;
+      height: 320px;
+      background: var(--orb-2);
+      top: -85px;
+      left: -65px;
+    }
+
+    .orb-b {
+      width: 340px;
+      height: 340px;
+      background: var(--orb-1);
+      bottom: -85px;
+      right: -75px;
+      animation-delay: -5s;
+    }
+
+    .orb-c {
+      width: 250px;
+      height: 250px;
+      background: var(--orb-3);
+      top: 40%;
+      left: 50%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -32px) scale(1.15); }
+    }
+
+    /* Choreographed Entrance */
+    @keyframes cardCascade {
+      from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stagger-1 { animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-2 { animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+    .stagger-3 { animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .stagger-4 { animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .stagger-5 { animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .stagger-6 { animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+
+    /* Outer Prismatic Frame for Main Shell */
+    .shell-frame {
       width: 100%;
-      max-width: 460px;
-      background: var(--glass-shell);
-      backdrop-filter: blur(28px) saturate(175%);
-      -webkit-backdrop-filter: blur(28px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-shell), var(--glass-highlight);
-      border-radius: 30px;
+      max-width: 464px;
+      border-radius: 36px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        rgba(56, 189, 248, 0.45),
+        rgba(16, 185, 129, 0.45),
+        rgba(139, 92, 246, 0.35),
+        rgba(255, 255, 255, 0.12),
+        rgba(56, 189, 248, 0.45)
+      );
+      animation: spinBorder 9s linear infinite;
+      box-shadow: var(--shadow-shell);
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes spinBorder {
+      to { --border-angle: 360deg; }
+    }
+
+    /* Spatial Liquid Glass Shell */
+    .app-shell {
+      --mx: 50%;
+      --my: 18%;
+      width: 100%;
+      background:
+        radial-gradient(460px circle at var(--mx) var(--my), var(--spotlight-color), transparent 70%),
+        var(--glass-shell);
+      backdrop-filter: blur(40px) saturate(200%);
+      -webkit-backdrop-filter: blur(40px) saturate(200%);
+      box-shadow: var(--glass-highlight);
+      border-radius: 34.5px;
       padding: 20px 18px 22px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Subtle top ambient sheen */
+    /* Top Specular Refraction Rim */
     .app-shell::before {
       content: "";
       position: absolute;
-      top: -60px;
-      left: 15%;
-      right: 15%;
-      height: 100px;
-      background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.25), transparent 70%);
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
       pointer-events: none;
     }
 
@@ -118,8 +229,6 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
-      position: relative;
-      z-index: 2;
     }
 
     .brand-badge {
@@ -130,24 +239,57 @@
     }
 
     .logo-orb {
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 55%, #3b82f6 100%);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%);
       display: grid;
       place-items: center;
       color: #fff;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      position: relative;
+    }
+
+    .logo-orb::after {
+      content: "";
+      position: absolute;
+      inset: -3.5px;
+      border-radius: 18.5px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      pointer-events: none;
     }
 
     .brand-text h1 {
       font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: -0.1px;
+      letter-spacing: -0.2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .brand-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .live-beacon {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
+      animation: pulseBeacon 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseBeacon {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .brand-text p {
@@ -167,9 +309,9 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 39px;
+      height: 39px;
+      border-radius: 13px;
       border: 1px solid var(--glass-border);
       background: var(--glass-card);
       box-shadow: var(--glass-highlight);
@@ -177,21 +319,29 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--glass-card-hover);
     }
 
     .icon-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.9) translateY(1px);
     }
 
-    /* Full-Name Spring Language Switcher */
+    /* Recessed Full-Name Spring Language Switcher */
     .lang-bar {
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--pill-track);
+      background: var(--track-recess);
+      box-shadow: var(--track-shadow);
       border: 1px solid var(--glass-border);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 4px;
       margin-bottom: 15px;
     }
@@ -202,10 +352,10 @@
       bottom: 4px;
       left: 4px;
       width: calc((100% - 8px) / 3);
-      border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1);
       pointer-events: none;
     }
 
@@ -218,7 +368,7 @@
       font-size: 12.5px;
       font-weight: 700;
       padding: 7px 4px;
-      border-radius: 11px;
+      border-radius: 12px;
       cursor: pointer;
       transition: color 0.25s ease;
       text-align: center;
@@ -228,17 +378,56 @@
       color: #ffffff;
     }
 
-    /* Live Call Routing Visualizer HUD */
+    /* Telemetry Call Routing Visualizer HUD */
     .routing-hud {
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-highlight);
-      border-radius: 22px;
-      padding: 15px 16px;
+      border-radius: 24px;
+      padding: 13px 15px 14px;
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
+      transition: border-color 0.25s ease;
     }
+
+    .routing-hud:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* Micro Cyber Telemetry Strip */
+    .telemetry-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--accent-cyan);
+      opacity: 0.85;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .sig-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 9px;
+    }
+
+    .sig-bars span {
+      width: 2.5px;
+      border-radius: 1px;
+      background: var(--accent-green);
+    }
+
+    .sig-bars span:nth-child(1) { height: 3px; }
+    .sig-bars span:nth-child(2) { height: 5px; }
+    .sig-bars span:nth-child(3) { height: 7px; }
+    .sig-bars span:nth-child(4) { height: 9px; }
 
     .routing-top {
       display: flex;
@@ -248,7 +437,7 @@
     }
 
     .routing-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -259,13 +448,26 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 3.5px 10px;
       border-radius: 999px;
       background: var(--accent-green-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.4);
       color: var(--accent-green);
       font-size: 11px;
       font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lock-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      animation: ctaShine 4s ease-in-out infinite;
     }
 
     .flow-diagram {
@@ -273,53 +475,112 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: var(--pill-track);
+      background: var(--track-recess);
+      box-shadow: var(--track-shadow);
       border: 1px solid var(--glass-border);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 10px 12px;
     }
 
     .flow-node {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      padding: 5px 10px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    .flow-node svg {
+      color: var(--accent-cyan);
+    }
+
+    .flow-track {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 52px;
+    }
+
+    .flow-route-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 9px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--accent-green);
+      animation: eqBounce 1s ease-in-out infinite;
+    }
+
+    .eq-bars i:nth-child(1) { height: 4px; animation-delay: 0s; }
+    .eq-bars i:nth-child(2) { height: 9px; animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { height: 6px; animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .flow-route-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
     .flow-stream {
-      flex: 1;
-      height: 2px;
-      background: rgba(148, 163, 184, 0.25);
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.2);
       position: relative;
       overflow: hidden;
-      border-radius: 2px;
+      border-radius: 3px;
     }
 
     .flow-stream::after {
       content: "";
       position: absolute;
       top: 0;
-      left: -45%;
-      width: 45%;
+      left: -55%;
+      width: 55%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, var(--accent-green), #3b82f6, transparent);
-      animation: signalFlow 1.8s linear infinite;
+      background: linear-gradient(90deg, transparent, #38bdf8, var(--accent-green), transparent);
+      animation: signalFlow 1.5s linear infinite;
     }
 
     @keyframes signalFlow {
-      0% { left: -45%; }
+      0% { left: -55%; }
       100% { left: 100%; }
     }
 
     .target-number-display {
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       font-variant-numeric: tabular-nums;
-      color: var(--accent-green);
-      text-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+      color: var(--accent-green-bright);
+      text-shadow: 0 0 26px rgba(16, 185, 129, 0.38);
+      flex-shrink: 0;
     }
 
     /* Section Labels */
@@ -337,21 +598,34 @@
     .code-chip {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
-      background: var(--pill-track);
+      font-weight: 700;
+      background: var(--glass-card);
       border: 1px solid var(--glass-border);
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 7px;
       color: var(--text-main);
+      transition: transform 0.2s ease;
     }
 
-    /* Spring Condition Tabs */
+    @keyframes codePop {
+      0% { transform: scale(0.94); opacity: 0.7; }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .code-pop {
+      animation: codePop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Recessed Spring Condition Tabs */
     .mode-tabs {
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--pill-track);
+      background: var(--track-recess);
+      box-shadow: var(--track-shadow);
       padding: 4px;
-      border-radius: 16px;
+      border-radius: 17px;
       border: 1px solid var(--glass-border);
       margin-bottom: 14px;
     }
@@ -362,11 +636,11 @@
       bottom: 4px;
       left: 4px;
       width: calc((100% - 8px) / 3);
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--glass-card-strong);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), var(--glass-highlight);
-      transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), var(--glass-highlight);
+      transition: transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1);
       pointer-events: none;
     }
 
@@ -377,7 +651,7 @@
       background: transparent;
       color: var(--text-muted);
       padding: 9px 4px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
@@ -390,58 +664,77 @@
       color: var(--text-main);
     }
 
-    /* Ring Delay Pills */
-    .delay-row {
+    /* Recessed Spring Ring Delay Track */
+    .delay-track {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      background: var(--track-recess);
+      box-shadow: var(--track-shadow);
+      padding: 4px;
+      border-radius: 15px;
+      border: 1px solid var(--glass-border);
       margin-bottom: 16px;
     }
 
+    .delay-glider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 4);
+      border-radius: 11px;
+      background: var(--accent-blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      box-shadow: 0 3px 12px rgba(59, 130, 246, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+      pointer-events: none;
+    }
+
     .delay-pill {
-      padding: 8px 4px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-card);
+      position: relative;
+      z-index: 1;
+      padding: 7px 4px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
       color: var(--text-muted);
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: all 0.2s ease;
+      transition: color 0.25s ease;
     }
 
     .delay-pill.active {
-      background: var(--accent-blue-soft);
-      border-color: var(--accent-blue);
       color: var(--text-main);
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
     }
 
-    /* Primary Rainbow Glow CTA */
+    /* Primary 360 Conic Rainbow Glow CTA */
     .rainbow-wrap {
       position: relative;
-      border-radius: 23px;
+      border-radius: 25px;
       padding: 2px;
-      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6, #8b5cf6, #10b981);
-      background-size: 300% 300%;
-      animation: rainbowShift 4.5s linear infinite;
-      box-shadow: 0 12px 32px var(--accent-green-glow);
+      background: conic-gradient(
+        from var(--border-angle),
+        #10b981,
+        #06b6d4,
+        #3b82f6,
+        #8b5cf6,
+        #ec4899,
+        #10b981
+      );
+      animation: spinBorder 3.5s linear infinite;
+      box-shadow: 0 16px 42px var(--accent-green-glow);
       margin-bottom: 12px;
-    }
-
-    @keyframes rainbowShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     .primary-btn {
       width: 100%;
       border: none;
-      border-radius: 21px;
-      background: linear-gradient(135deg, #047857 0%, #059669 45%, #10b981 100%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      border-radius: 23px;
+      background: linear-gradient(135deg, #065f46 0%, #059669 45%, #10b981 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 0 rgba(4, 120, 87, 0.6);
       color: #ffffff;
       padding: 15px 16px;
       display: flex;
@@ -452,7 +745,7 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
     }
 
     .primary-btn::after {
@@ -462,9 +755,9 @@
       left: -100%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
       transform: skewX(-20deg);
-      animation: ctaShine 3.6s ease-in-out infinite;
+      animation: ctaShine 3.4s ease-in-out infinite;
     }
 
     @keyframes ctaShine {
@@ -473,51 +766,63 @@
     }
 
     .primary-btn:active {
-      transform: scale(0.975);
+      transform: translateY(2px) scale(0.985);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 1px 0 rgba(4, 120, 87, 0.6);
     }
 
     .btn-left strong {
       display: block;
       font-size: 15.5px;
       font-weight: 800;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       letter-spacing: -0.1px;
     }
 
-    .btn-left span {
-      display: inline-block;
+    .mmi-pill {
+      display: inline-flex;
+      align-items: center;
       font-size: 12px;
-      background: rgba(0, 0, 0, 0.22);
-      padding: 2px 8px;
-      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2.5px 9px;
+      border-radius: 7px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       letter-spacing: 0.4px;
+      font-weight: 700;
+    }
+
+    .mmi-sym {
+      color: #a7f3d0;
+    }
+
+    .mmi-num {
+      color: #ffffff;
     }
 
     .dial-badge {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 9px 13px;
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 9px 14px;
+      border-radius: 15px;
       font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
 
-    /* Secondary Controls */
+    /* Secondary Controls with Medallion Icons */
     .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .sec-btn {
-      border-radius: 18px;
+      border-radius: 19px;
       padding: 13px 13px;
       border: 1px solid var(--glass-border);
       background: var(--glass-card);
@@ -526,48 +831,72 @@
       text-decoration: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .sec-btn:active {
-      transform: scale(0.965);
+      transform: translateY(1.5px) scale(0.975);
     }
 
     .sec-btn.danger {
-      border-color: rgba(244, 63, 94, 0.35);
+      border-color: rgba(244, 63, 94, 0.4);
       background: var(--accent-red-soft);
     }
 
+    .sec-btn.danger:hover {
+      border-color: rgba(244, 63, 94, 0.72);
+    }
+
     .sec-btn.info {
-      border-color: rgba(59, 130, 246, 0.35);
+      border-color: rgba(59, 130, 246, 0.4);
       background: var(--accent-blue-soft);
+    }
+
+    .sec-btn.info:hover {
+      border-color: rgba(59, 130, 246, 0.72);
     }
 
     .sec-btn-head {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 13px;
       font-weight: 700;
     }
 
-    .sec-btn.danger .sec-btn-head svg {
-      color: var(--accent-red);
+    .medallion {
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .sec-btn.info .sec-btn-head svg {
+    .sec-btn.danger .medallion {
+      background: rgba(244, 63, 94, 0.2);
+      color: var(--accent-red);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .sec-btn.info .medallion {
+      background: rgba(59, 130, 246, 0.2);
       color: var(--accent-blue);
+      border: 1px solid rgba(59, 130, 246, 0.35);
     }
 
     .sec-btn span {
       font-size: 11.5px;
       color: var(--text-muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding-left: 1px;
     }
 
-    /* Utility Bar */
+    /* Utility Glass Dock */
     .util-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -577,7 +906,7 @@
 
     .util-btn {
       padding: 10px 6px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 1px solid var(--glass-border);
       background: var(--glass-card);
       box-shadow: var(--glass-highlight);
@@ -590,11 +919,35 @@
       justify-content: center;
       gap: 5px;
       text-align: center;
-      transition: transform 0.15s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .util-btn:hover {
+      background: var(--glass-card-hover);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     .util-btn:active {
-      transform: scale(0.95);
+      transform: translateY(1.5px) scale(0.96);
+    }
+
+    /* Ripple Effect */
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
     }
 
     /* Instructions & Activity Log Card */
@@ -602,15 +955,15 @@
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-highlight);
-      border-radius: 20px;
-      padding: 14px 15px;
+      border-radius: 23px;
+      padding: 15px 15px 14px;
       margin-bottom: 12px;
     }
 
     .info-card h3 {
       font-size: 12.5px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -622,20 +975,57 @@
       font-weight: 700;
       color: var(--accent-green);
       background: var(--accent-green-soft);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 3px 8px;
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
+    /* Connected Timeline Steps */
     .steps-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
       line-height: 1.45;
+      position: relative;
+    }
+
+    .steps-list::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      bottom: 11px;
+      left: 10px;
+      width: 1.5px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-green));
+      opacity: 0.45;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--glass-card-strong);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--accent-cyan);
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 0.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .steps-list li strong {
@@ -649,9 +1039,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 9px;
+      padding-top: 10px;
       border-top: 1px dashed var(--glass-border);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .log-status {
@@ -679,28 +1069,35 @@
     }
 
     .footer-brand a {
-      color: var(--accent-blue);
+      color: var(--accent-cyan);
       text-decoration: none;
       font-weight: 700;
+      transition: opacity 0.2s ease;
     }
 
-    /* Toast Notification */
+    .footer-brand a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    /* Toast Notification with Progress Bar */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(8, 13, 26, 0.96);
+      backdrop-filter: blur(18px);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 11px 18px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 11px 19px 13px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65);
       opacity: 0;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 999;
       white-space: nowrap;
     }
@@ -710,12 +1107,32 @@
       opacity: 1;
     }
 
-    /* QR Modal */
+    .toast-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #8b5cf6);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    .toast.show .toast-bar {
+      animation: toastDrain 2.5s linear forwards;
+    }
+
+    @keyframes toastDrain {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Laser-Scan Staff Access Pass QR Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(10px);
+      background: rgba(2, 5, 14, 0.86);
+      backdrop-filter: blur(14px);
       display: none;
       place-items: center;
       padding: 20px;
@@ -727,39 +1144,98 @@
     }
 
     .modal-card {
-      background: #131c31;
+      background: linear-gradient(160deg, #101930, #090e1d);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      border-radius: 26px;
-      padding: 22px;
-      max-width: 320px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      border-radius: 28px;
+      padding: 20px 22px 22px;
+      max-width: 324px;
       width: 100%;
       text-align: center;
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .pass-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .qr-scanner-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .qr-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #38bdf8;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .qr-tl { top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: 8px; }
+    .qr-tr { top: 0; right: 0; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
+    .qr-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; }
+    .qr-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
+
+    .qr-laser {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #10b981, #38bdf8, transparent);
+      box-shadow: 0 0 10px #38bdf8, 0 0 18px #10b981;
+      z-index: 3;
+      pointer-events: none;
+      animation: laserSweep 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes laserSweep {
+      0% { top: 16px; }
+      100% { top: calc(100% - 18px); }
     }
 
     .qr-frame {
       background: #fff;
-      padding: 12px;
-      border-radius: 18px;
-      display: inline-block;
-      margin: 14px 0;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      padding: 11px;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .qr-frame img {
-      width: 190px;
-      height: 190px;
+      width: 184px;
+      height: 184px;
       display: block;
     }
 
     .close-modal {
-      margin-top: 8px;
+      margin-top: 12px;
       width: 100%;
       padding: 11px;
-      border-radius: 13px;
+      border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
       color: #fff;
       font-weight: 700;
       cursor: pointer;
@@ -767,194 +1243,237 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Header -->
-    <div class="top-bar">
-      <div class="brand-badge">
-        <div class="logo-orb" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="14" y1="10" x2="21" y2="3"/>
-          </svg>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aurora-orb orb-a"></div>
+    <div class="aurora-orb orb-b"></div>
+    <div class="aurora-orb orb-c"></div>
+  </div>
+
+  <div class="shell-frame">
+    <div class="app-shell" id="appShell">
+      <!-- Header -->
+      <div class="top-bar stagger-1">
+        <div class="brand-badge">
+          <div class="logo-orb" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="14" y1="10" x2="21" y2="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 id="appTitle">ResearchAyu Call Divert</h1>
+            <div class="brand-sub-row">
+              <span class="live-beacon"></span>
+              <p id="appSubtitle">Clinic Staff One-Tap Panel</p>
+            </div>
+          </div>
         </div>
-        <div class="brand-text">
-          <h1 id="appTitle">ResearchAyu Call Divert</h1>
-          <p id="appSubtitle">Clinic Staff One-Tap Panel</p>
+        <div class="header-actions">
+          <button class="icon-btn ripple-target" id="qrOpenBtn" title="Show QR Code" aria-label="Show QR Code">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+            </svg>
+          </button>
+          <button class="icon-btn ripple-target" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="qrOpenBtn" title="Show QR Code" aria-label="Show QR Code">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+
+      <!-- Full-Name Spring Language Switcher -->
+      <div class="lang-bar stagger-1" role="group" aria-label="Select Language">
+        <div class="lang-glider" id="langGlider"></div>
+        <button class="lang-opt active" data-lang="en" data-idx="0">English</button>
+        <button class="lang-opt" data-lang="hi" data-idx="1">हिंदी</button>
+        <button class="lang-opt" data-lang="mr" data-idx="2">मराठी</button>
+      </div>
+
+      <!-- Telemetry Call Routing Visualizer HUD -->
+      <div class="routing-hud stagger-2">
+        <div class="telemetry-meta">
+          <span>SYS // GSM-MMI FORWARDING</span>
+          <span style="display:inline-flex; align-items:center; gap:5px;">
+            <span>ACTIVE</span>
+            <span class="sig-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          </span>
+        </div>
+        <div class="routing-top">
+          <span class="routing-label" id="targetLabel">Divert Destination (Fixed)</span>
+          <span class="lock-pill" id="verifiedBadge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span id="verifiedText">Verified</span>
+          </span>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-node">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span id="flowSource">Clinic</span>
+          </div>
+          <div class="flow-track">
+            <div class="flow-route-row">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="flow-route-tag" id="flowModeBadge">No Answer</span>
+            </div>
+            <div class="flow-stream"></div>
+          </div>
+          <div class="target-number-display">8425861010</div>
+        </div>
+      </div>
+
+      <!-- Forwarding Condition Tabs -->
+      <div class="stagger-3">
+        <div class="section-label">
+          <span id="condLabel">1. Select Condition</span>
+          <span class="code-chip" id="modeCodeTag">*61*</span>
+        </div>
+        <div class="mode-tabs">
+          <div class="mode-glider" id="modeGlider"></div>
+          <button class="mode-tab active" data-prefix="61" data-idx="0" id="tab61">No Answer</button>
+          <button class="mode-tab" data-prefix="67" data-idx="1" id="tab67">When Busy</button>
+          <button class="mode-tab" data-prefix="62" data-idx="2" id="tab62">Not Reachable</button>
+        </div>
+      </div>
+
+      <!-- Ring Delay Selector (Visible for No Answer) -->
+      <div id="delaySection" class="stagger-3">
+        <div class="section-label">
+          <span id="delayLabel">2. Select Ring Time</span>
+          <span class="code-chip" id="delayTag">Default (~20s)</span>
+        </div>
+        <div class="delay-track">
+          <div class="delay-glider" id="delayGlider"></div>
+          <button class="delay-pill active" data-sec="default" data-idx="0" id="delayDef">Default</button>
+          <button class="delay-pill" data-sec="10" data-idx="1" id="delay10">10 Sec</button>
+          <button class="delay-pill" data-sec="15" data-idx="2" id="delay15">15 Sec</button>
+          <button class="delay-pill" data-sec="30" data-idx="3" id="delay30">30 Sec</button>
+        </div>
+      </div>
+
+      <!-- Primary Activate CTA -->
+      <div class="rainbow-wrap stagger-4">
+        <a href="tel:*61*8425861010%23" id="activateBtn" class="primary-btn ripple-target">
+          <div class="btn-left">
+            <strong id="activateTitle">Activate (No Answer)</strong>
+            <span class="mmi-pill" id="activeCodeDisplay">*61*8425861010#</span>
+          </div>
+          <div class="dial-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span id="dialText">Dial</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Secondary Controls -->
+      <div class="action-grid stagger-5">
+        <a href="tel:%23%2361%23" id="deactivateBtn" class="sec-btn danger ripple-target">
+          <div class="sec-btn-head">
+            <div class="medallion">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <strong id="turnOffTitle">Turn Off Divert</strong>
+          </div>
+          <span id="deactivateCodeDisplay">##61#</span>
+        </a>
+        <a href="tel:*%2361%23" id="statusBtn" class="sec-btn info ripple-target">
+          <div class="sec-btn-head">
+            <div class="medallion">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <strong id="statusTitle">Check Status</strong>
+          </div>
+          <span id="statusCodeDisplay">*#61#</span>
+        </a>
+      </div>
+
+      <!-- Utility Bar -->
+      <div class="util-strip stagger-5">
+        <button class="util-btn ripple-target" id="copyCodeBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
           </svg>
+          <span id="copyText">Copy Code</span>
         </button>
-        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
-          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        <button class="util-btn ripple-target" id="waShareBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
-          <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          <span id="waText">WhatsApp</span>
+        </button>
+        <button class="util-btn ripple-target" id="resetAllOffBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
           </svg>
+          <span id="offAllText">Off All</span>
         </button>
       </div>
-    </div>
 
-    <!-- Full-Name Spring Language Switcher -->
-    <div class="lang-bar" role="group" aria-label="Select Language">
-      <div class="lang-glider" id="langGlider"></div>
-      <button class="lang-opt active" data-lang="en" data-idx="0">English</button>
-      <button class="lang-opt" data-lang="hi" data-idx="1">हिंदी</button>
-      <button class="lang-opt" data-lang="mr" data-idx="2">मराठी</button>
-    </div>
-
-    <!-- Live Call Routing Visualizer HUD -->
-    <div class="routing-hud">
-      <div class="routing-top">
-        <span class="routing-label" id="targetLabel">Divert Destination (Fixed)</span>
-        <span class="lock-pill" id="verifiedBadge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          <span id="verifiedText">Verified</span>
-        </span>
-      </div>
-      <div class="flow-diagram">
-        <div class="flow-node">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <span id="flowSource">Clinic</span>
+      <!-- Trilingual Quick Guide & Dynamic Activity Log -->
+      <div class="info-card stagger-6">
+        <h3>
+          <span id="guideTitle">Instructions for ResearchAyu Clinic Staff</span>
+          <span class="ready-pill" id="readyBadge">1-Click Ready</span>
+        </h3>
+        <ul class="steps-list" id="stepsList">
+          <li><span class="step-badge">01</span><span>Tap the green <strong>Activate</strong> button above.</span></li>
+          <li><span class="step-badge">02</span><span>Press the green <strong>Call</strong> button once the phone dialer opens.</span></li>
+          <li><span class="step-badge">03</span><span>When <strong>"Registration was successful"</strong> appears, calls will divert to <strong>8425861010</strong>.</span></li>
+        </ul>
+        <div class="log-box">
+          <span id="lastActionLabel">Last Action:</span>
+          <span class="log-status">
+            <span class="status-dot"></span>
+            <strong id="lastActionText">Ready to activate</strong>
+          </span>
         </div>
-        <div class="flow-stream"></div>
-        <div class="target-number-display">8425861010</div>
       </div>
-    </div>
 
-    <!-- Forwarding Condition Tabs -->
-    <div class="section-label">
-      <span id="condLabel">1. Select Condition</span>
-      <span class="code-chip" id="modeCodeTag">*61*</span>
-    </div>
-    <div class="mode-tabs">
-      <div class="mode-glider" id="modeGlider"></div>
-      <button class="mode-tab active" data-prefix="61" data-idx="0" id="tab61">No Answer</button>
-      <button class="mode-tab" data-prefix="67" data-idx="1" id="tab67">When Busy</button>
-      <button class="mode-tab" data-prefix="62" data-idx="2" id="tab62">Not Reachable</button>
-    </div>
-
-    <!-- Ring Delay Selector (Visible for No Answer) -->
-    <div id="delaySection">
-      <div class="section-label">
-        <span id="delayLabel">2. Select Ring Time</span>
-        <span class="code-chip" id="delayTag">Default (~20s)</span>
+      <div class="footer-brand stagger-6">
+        Powered by <a href="https://www.researchayu.com" target="_blank" rel="noopener">SAGAR VISHWAKARMA (IT Department)</a>
       </div>
-      <div class="delay-row">
-        <button class="delay-pill active" data-sec="default" id="delayDef">Default</button>
-        <button class="delay-pill" data-sec="10" id="delay10">10 Sec</button>
-        <button class="delay-pill" data-sec="15" id="delay15">15 Sec</button>
-        <button class="delay-pill" data-sec="30" id="delay30">30 Sec</button>
-      </div>
-    </div>
-
-    <!-- Primary Activate CTA -->
-    <div class="rainbow-wrap">
-      <a href="tel:*61*8425861010%23" id="activateBtn" class="primary-btn">
-        <div class="btn-left">
-          <strong id="activateTitle">Activate (No Answer)</strong>
-          <span id="activeCodeDisplay">*61*8425861010#</span>
-        </div>
-        <div class="dial-badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span id="dialText">Dial</span>
-        </div>
-      </a>
-    </div>
-
-    <!-- Secondary Controls -->
-    <div class="action-grid">
-      <a href="tel:%23%2361%23" id="deactivateBtn" class="sec-btn danger">
-        <div class="sec-btn-head">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
-          </svg>
-          <strong id="turnOffTitle">Turn Off Divert</strong>
-        </div>
-        <span id="deactivateCodeDisplay">##61#</span>
-      </a>
-      <a href="tel:*%2361%23" id="statusBtn" class="sec-btn info">
-        <div class="sec-btn-head">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <strong id="statusTitle">Check Status</strong>
-        </div>
-        <span id="statusCodeDisplay">*#61#</span>
-      </a>
-    </div>
-
-    <!-- Utility Bar -->
-    <div class="util-strip">
-      <button class="util-btn" id="copyCodeBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-        </svg>
-        <span id="copyText">Copy Code</span>
-      </button>
-      <button class="util-btn" id="waShareBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-        </svg>
-        <span id="waText">WhatsApp</span>
-      </button>
-      <button class="util-btn" id="resetAllOffBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-        </svg>
-        <span id="offAllText">Off All</span>
-      </button>
-    </div>
-
-    <!-- Trilingual Quick Guide & Dynamic Activity Log -->
-    <div class="info-card">
-      <h3>
-        <span id="guideTitle">Instructions for ResearchAyu Clinic Staff</span>
-        <span class="ready-pill" id="readyBadge">1-Click Ready</span>
-      </h3>
-      <ul class="steps-list" id="stepsList">
-        <li>1. Tap the green <strong>Activate</strong> button above.</li>
-        <li>2. Press the green <strong>Call</strong> button once the phone dialer opens.</li>
-        <li>3. When <strong>"Registration was successful"</strong> appears, calls will divert to <strong>8425861010</strong>.</li>
-      </ul>
-      <div class="log-box">
-        <span id="lastActionLabel">Last Action:</span>
-        <span class="log-status">
-          <span class="status-dot"></span>
-          <strong id="lastActionText">Ready to activate</strong>
-        </span>
-      </div>
-    </div>
-
-    <div class="footer-brand">
-      Powered by <a href="https://www.researchayu.com" target="_blank" rel="noopener">SAGAR VISHWAKARMA (IT Department)</a>
     </div>
   </div>
 
   <!-- Toast -->
-  <div class="toast" id="toast">Code copied!</div>
+  <div class="toast" id="toast">
+    <span id="toastMsg">Code copied!</span>
+    <span class="toast-bar"></span>
+  </div>
 
-  <!-- QR Modal -->
+  <!-- Staff Access Pass QR Modal -->
   <div class="modal-backdrop" id="qrModal">
     <div class="modal-card">
+      <div class="pass-chip">RESEARCHAYU // STAFF ACCESS PASS</div>
       <h3 style="font-size:16px;" id="qrTitle">Scan to Open on Staff Phone</h3>
       <p style="font-size:12px; color:#94a3b8; margin-top:4px;" id="qrSub">Scan using another staff phone's camera</p>
-      <div class="qr-frame">
-        <img id="qrImg" alt="Page QR Code" />
+      <div class="qr-scanner-wrap">
+        <span class="qr-corner qr-tl"></span>
+        <span class="qr-corner qr-tr"></span>
+        <span class="qr-corner qr-bl"></span>
+        <span class="qr-corner qr-br"></span>
+        <div class="qr-laser"></div>
+        <div class="qr-frame">
+          <img id="qrImg" alt="Page QR Code" />
+        </div>
       </div>
       <p style="font-size:11.5px; color:#cbd5e1;"><span id="qrTarget">Target:</span> <strong>8425861010</strong></p>
       <button class="close-modal" id="qrCloseBtn">Close</button>
@@ -996,9 +1515,9 @@
         guideTitle: "Instructions for ResearchAyu Clinic Staff",
         readyBadge: "1-Click Ready",
         steps: [
-          `1. Tap the green <strong>Activate</strong> button above.`,
-          `2. Press the green <strong>Call</strong> button once the phone dialer opens.`,
-          `3. When <strong>"Registration was successful"</strong> appears, calls will divert to <strong>8425861010</strong>.`
+          `Tap the green <strong>Activate</strong> button above.`,
+          `Press the green <strong>Call</strong> button once the phone dialer opens.`,
+          `When <strong>"Registration was successful"</strong> appears, calls will divert to <strong>8425861010</strong>.`
         ],
         lastActionLabel: "Last Action:",
         readyText: "Ready to activate",
@@ -1043,9 +1562,9 @@
         guideTitle: "ResearchAyu क्लिनिक स्टाफ के लिए निर्देश",
         readyBadge: "1-क्लिक तैयार",
         steps: [
-          `1. ऊपर हरे रंग के <strong>चालू करें</strong> बटन पर टैप करें।`,
-          `2. फोन का डायलर खुलते ही हरा <strong>Call (कॉल)</strong> बटन दबा दें।`,
-          `3. स्क्रीन पर <strong>"Registration was successful"</strong> आते ही कॉल <strong>8425861010</strong> पर सेट हो जाएगी।`
+          `ऊपर हरे रंग के <strong>चालू करें</strong> बटन पर टैप करें।`,
+          `फोन का डायलर खुलते ही हरा <strong>Call (कॉल)</strong> बटन दबा दें।`,
+          `स्क्रीन पर <strong>"Registration was successful"</strong> आते ही कॉल <strong>8425861010</strong> पर सेट हो जाएगी।`
         ],
         lastActionLabel: "अंतिम गतिविधि:",
         readyText: "चालू करने के लिए तैयार",
@@ -1090,9 +1609,9 @@
         guideTitle: "ResearchAyu क्लिनिक स्टाफसाठी सूचना",
         readyBadge: "1-क्लिक तयार",
         steps: [
-          `1. वरील हिरव्या रंगाच्या <strong>सुरू करा</strong> बटनावर टॅप करा.`,
-          `2. फोनचा डायलर उघडताच हिरवे <strong>Call (कॉल)</strong> बटण दाबा.`,
-          `3. स्क्रीनवर <strong>"Registration was successful"</strong> मेसेज येताच कॉल <strong>8425861010</strong> वर सेट होईल.`
+          `वरील हिरव्या रंगाच्या <strong>सुरू करा</strong> बटनावर टॅप करा.`,
+          `फोनचा डायलर उघडताच हिरवे <strong>Call (कॉल)</strong> बटण दाबा.`,
+          `स्क्रीनवर <strong>"Registration was successful"</strong> मेसेज येताच कॉल <strong>8425861010</strong> वर सेट होईल.`
         ],
         lastActionLabel: "शेवटची कृती:",
         readyText: "सुरू करण्यासाठी तयार",
@@ -1112,6 +1631,7 @@
       }
     };
 
+    const appShell = document.getElementById("appShell");
     const activateBtn = document.getElementById("activateBtn");
     const deactivateBtn = document.getElementById("deactivateBtn");
     const statusBtn = document.getElementById("statusBtn");
@@ -1120,23 +1640,89 @@
     const statusCodeDisplay = document.getElementById("statusCodeDisplay");
     const activateTitle = document.getElementById("activateTitle");
     const modeCodeTag = document.getElementById("modeCodeTag");
+    const flowModeBadge = document.getElementById("flowModeBadge");
     const delaySection = document.getElementById("delaySection");
     const delayTag = document.getElementById("delayTag");
     const lastActionText = document.getElementById("lastActionText");
     const langGlider = document.getElementById("langGlider");
     const modeGlider = document.getElementById("modeGlider");
+    const delayGlider = document.getElementById("delayGlider");
     const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toastMsg");
+    let toastTimer = null;
+    let audioCtx = null;
 
-    function hapticTap() {
+    // Micro-Acoustic Crystalline Glass Tap Feedback
+    function playGlassTick(freq = 880) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + 0.025);
+
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.03);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.032);
+      } catch (e) {}
+    }
+
+    function tactileFeedback(freq = 880) {
       if (navigator.vibrate) {
         try { navigator.vibrate(14); } catch (e) {}
       }
+      playGlassTick(freq);
     }
 
+    // Interactive Liquid Glass Specular Spotlight
+    appShell.addEventListener("pointermove", (e) => {
+      const rect = appShell.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      appShell.style.setProperty("--mx", `${x.toFixed(1)}%`);
+      appShell.style.setProperty("--my", `${y.toFixed(1)}%`);
+    });
+
+    function triggerPop(el) {
+      el.classList.remove("code-pop");
+      void el.offsetWidth;
+      el.classList.add("code-pop");
+    }
+
+    function createRipple(e, el) {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = (e.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+      const y = (e.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+      const span = document.createElement("span");
+      span.className = "ripple-wave";
+      span.style.width = span.style.height = `${size}px`;
+      span.style.left = `${x}px`;
+      span.style.top = `${y}px`;
+      el.appendChild(span);
+      setTimeout(() => span.remove(), 580);
+    }
+
+    document.querySelectorAll(".ripple-target").forEach((el) => {
+      el.addEventListener("pointerdown", (e) => createRipple(e, el));
+    });
+
     function showToast(msg) {
-      toast.textContent = msg;
+      toastMsg.textContent = msg;
+      toast.classList.remove("show");
+      void toast.offsetWidth;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2600);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2550);
     }
 
     function renderLastAction() {
@@ -1170,7 +1756,17 @@
       return t.tab62;
     }
 
-    function updateCodes() {
+    function renderFormattedMmi(prefix, delay) {
+      if (prefix === "61" && delay !== "default") {
+        activeCodeDisplay.innerHTML =
+          `<span class="mmi-sym">*61*</span><span class="mmi-num">${TARGET_NUMBER}</span><span class="mmi-sym">*11*${delay}#</span>`;
+      } else {
+        activeCodeDisplay.innerHTML =
+          `<span class="mmi-sym">*${prefix}*</span><span class="mmi-num">${TARGET_NUMBER}</span><span class="mmi-sym">#</span>`;
+      }
+    }
+
+    function updateCodes(animate = false) {
       const t = i18n[currentLang];
       let activateMmi = `*${currentPrefix}*${TARGET_NUMBER}#`;
       if (currentPrefix === "61" && currentDelay !== "default") {
@@ -1179,9 +1775,11 @@
 
       const deactivateMmi = `##${currentPrefix}#`;
       const statusMmi = `*#${currentPrefix}#`;
+      const modeName = getModeName(currentPrefix);
 
-      activateTitle.textContent = `${t.activatePrefix} (${getModeName(currentPrefix)})`;
-      activeCodeDisplay.textContent = activateMmi;
+      activateTitle.textContent = `${t.activatePrefix} (${modeName})`;
+      flowModeBadge.textContent = modeName;
+      renderFormattedMmi(currentPrefix, currentDelay);
       deactivateCodeDisplay.textContent = deactivateMmi;
       statusCodeDisplay.textContent = statusMmi;
       modeCodeTag.textContent = `*${currentPrefix}*`;
@@ -1193,6 +1791,12 @@
       statusBtn.href = encodeTel(statusMmi);
 
       delaySection.style.display = currentPrefix === "61" ? "block" : "none";
+
+      if (animate) {
+        triggerPop(activeCodeDisplay);
+        triggerPop(modeCodeTag);
+        triggerPop(delayTag);
+      }
     }
 
     function applyLanguage(lang) {
@@ -1236,20 +1840,22 @@
       document.getElementById("qrCloseBtn").textContent = t.qrCloseBtn;
 
       const stepsList = document.getElementById("stepsList");
-      stepsList.innerHTML = t.steps.map(s => `<li>${s}</li>`).join("");
+      stepsList.innerHTML = t.steps
+        .map((s, idx) => `<li><span class="step-badge">0${idx + 1}</span><span>${s}</span></li>`)
+        .join("");
 
       try {
         localStorage.setItem("clinic_cf_lang", lang);
       } catch (e) {}
 
       renderLastAction();
-      updateCodes();
+      updateCodes(false);
     }
 
     // Trilingual Toggle
     document.querySelectorAll(".lang-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
-        hapticTap();
+        tactileFeedback(920);
         applyLanguage(btn.dataset.lang);
       });
     });
@@ -1257,43 +1863,44 @@
     // Mode Tabs
     document.querySelectorAll(".mode-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        hapticTap();
+        tactileFeedback(840);
         document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         currentPrefix = tab.dataset.prefix;
         modeGlider.style.transform = `translateX(${Number(tab.dataset.idx) * 100}%)`;
-        updateCodes();
+        updateCodes(true);
       });
     });
 
     // Delay Pills
     document.querySelectorAll(".delay-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
-        hapticTap();
+        tactileFeedback(960);
         document.querySelectorAll(".delay-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
         currentDelay = pill.dataset.sec;
-        updateCodes();
+        delayGlider.style.transform = `translateX(${Number(pill.dataset.idx) * 100}%)`;
+        updateCodes(true);
       });
     });
 
     // Track Dial Clicks
     activateBtn.addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(1050);
       const t = i18n[currentLang];
       logAction("logActivate");
       showToast(t.toastActivate);
     });
 
     deactivateBtn.addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(680);
       const t = i18n[currentLang];
       logAction("logOff");
       showToast(t.toastOff);
     });
 
     statusBtn.addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(880);
       const t = i18n[currentLang];
       logAction("logStatus");
       showToast(t.toastStatus);
@@ -1301,7 +1908,7 @@
 
     // Copy Active Code
     document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-      hapticTap();
+      tactileFeedback(940);
       const code = activeCodeDisplay.textContent;
       const t = i18n[currentLang];
       try {
@@ -1314,7 +1921,7 @@
 
     // WhatsApp Share
     document.getElementById("waShareBtn").addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(940);
       const pageUrl = window.location.href;
       const text = `🏥 *ResearchAyu Call Forwarding Link | SAGAR VISHWAKARMA (IT Department)*\n\nकॉल फॉरवर्डिंग (8425861010) चालू या बंद करने के लिए नीचे दिए लिंक पर क्लिक करें:\n${pageUrl}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
@@ -1322,7 +1929,7 @@
 
     // Master Off All (##002#)
     document.getElementById("resetAllOffBtn").addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(640);
       const t = i18n[currentLang];
       logAction("logOffAll");
       showToast(t.toastOffAll);
@@ -1336,21 +1943,21 @@
     const metaThemeColor = document.getElementById("metaThemeColor");
 
     themeToggle.addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(900);
       const root = document.documentElement;
       const isDark = root.getAttribute("data-theme") === "dark";
       const nextTheme = isDark ? "light" : "dark";
       root.setAttribute("data-theme", nextTheme);
       themeIconSun.style.display = isDark ? "none" : "block";
       themeIconMoon.style.display = isDark ? "block" : "none";
-      metaThemeColor.setAttribute("content", isDark ? "#eef2ff" : "#060913");
+      metaThemeColor.setAttribute("content", isDark ? "#e2ebff" : "#02050c");
     });
 
     // QR Code Modal
     const qrModal = document.getElementById("qrModal");
     const qrImg = document.getElementById("qrImg");
     document.getElementById("qrOpenBtn").addEventListener("click", () => {
-      hapticTap();
+      tactileFeedback(900);
       const url = encodeURIComponent(window.location.href);
       qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
       qrModal.classList.add("open");
