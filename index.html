@@ -1,450 +1,789 @@
 <!DOCTYPE html>
-<html lang="hi" class="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clinic Call Forwarding | क्लीनिक कॉल फॉरवर्डिंग</title>
-  
-  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi + English rendering -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Tailwind Configuration for Dark Mode & Custom Fonts -->
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Clinic Call Forwarding | SAGAR Websoft</title>
+  <style>
+    :root {
+      --bg-grad-1: #070b19;
+      --bg-grad-2: #0f172a;
+      --glass-bg: rgba(17, 25, 40, 0.72);
+      --glass-card: rgba(30, 41, 59, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #10b981;
+      --accent-green-glow: rgba(16, 185, 129, 0.35);
+      --accent-red: #ef4444;
+      --accent-blue: #3b82f6;
+      --accent-amber: #f59e0b;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg-grad-1: #e0e7ff;
+      --bg-grad-2: #f8fafc;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-green: #059669;
+      --accent-green-glow: rgba(5, 150, 105, 0.25);
+      --accent-red: #dc2626;
+      --accent-blue: #2563eb;
+      --accent-amber: #d97706;
+      --pill-bg: rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.22), transparent 40%),
+                  radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.18), transparent 45%),
+                  linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 36px;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Locked Target Number HUD */
+    .target-hud {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .target-info span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .target-number {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-green);
+    }
+
+    .lock-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-green);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Mode Selector Tabs */
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--pill-bg);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .mode-tab.active {
+      background: var(--glass-card);
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Ring Delay Pills */
+    .delay-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .delay-pill {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .delay-pill.active {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--accent-blue);
+      color: var(--text-main);
+    }
+
+    /* Rainbow Glow Primary CTA Wrapper */
+    .rainbow-wrap {
+      position: relative;
+      border-radius: 22px;
+      padding: 2px;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6, #ec4899, #10b981);
+      background-size: 300% 300%;
+      animation: rainbowShift 4s linear infinite;
+      box-shadow: 0 10px 30px var(--accent-green-glow);
+      margin-bottom: 12px;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-left strong {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .btn-left span {
+      font-size: 12px;
+      opacity: 0.92;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .dial-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 8px 13px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Secondary Action Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sec-btn {
+      border-radius: 18px;
+      padding: 14px 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .sec-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sec-btn.danger {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .sec-btn.info {
+      border-color: rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .sec-btn strong {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .sec-btn span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Utility Strip (Copy, WhatsApp, QR) */
+    .util-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .util-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .util-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Instructions & Activity Log Card */
+    .info-card {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .steps-list li strong {
+      color: var(--text-main);
+    }
+
+    .log-box {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px dashed var(--glass-border);
+      margin-top: 8px;
+    }
+
+    .footer-brand {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .footer-brand a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .qr-frame {
+      background: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      display: inline-block;
+      margin: 14px 0;
+    }
+
+    .qr-frame img {
+      width: 190px;
+      height: 190px;
+      display: block;
+    }
+
+    .close-modal {
+      margin-top: 8px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-300 bg-gradient-to-br from-slate-100 via-sky-50 to-emerald-50 text-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-emerald-950/40 dark:text-slate-100">
-
-  <!-- Decorative Ambient Liquid Orbs -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-    <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-400/20 dark:bg-emerald-500/10 blur-3xl"></div>
-    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-sky-400/20 dark:bg-sky-500/10 blur-3xl"></div>
-    <div class="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-indigo-400/15 dark:bg-indigo-500/10 blur-3xl"></div>
-  </div>
-
-  <!-- Main Container -->
-  <div class="relative z-10 max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col min-h-screen justify-between">
-    
-    <!-- Header Section -->
-    <header class="flex items-center justify-between mb-6 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/60 dark:border-slate-700/60 rounded-3xl p-4 shadow-lg shadow-slate-200/50 dark:shadow-black/30">
-      <div class="flex items-center gap-3">
-        <!-- Clinic Cross / Phone Icon -->
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/30 shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            <polyline points="16 2 16 8 22 8"/>
-            <line x1="22" y1="2" x2="16" y2="8"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Clinic Call Forward
-          </h1>
-          <p class="text-xs sm:text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            क्लीनिक कॉल डायवर्ट कंट्रोल
-          </p>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <div class="top-bar">
+      <div class="brand-badge">
+        <div class="pulse-icon">🏥</div>
+        <div class="brand-text">
+          <h1>Clinic Call Divert</h1>
+          <p>Admin One-Tap Control Panel</p>
         </div>
       </div>
-
-      <!-- Dark / Light Mode Toggle -->
-      <button 
-        id="themeToggle" 
-        type="button"
-        aria-label="Toggle Dark Mode"
-        class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 transition-all active:scale-95 shadow-sm"
-      >
-        <!-- Sun Icon (shown in dark mode) -->
-        <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/>
-          <line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-        <!-- Moon Icon (shown in light mode) -->
-        <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 block dark:hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-    </header>
-
-    <!-- Target Number & Instructions Card -->
-    <main class="space-y-5 flex-grow">
-      
-      <!-- Target Forwarding Info Banner -->
-      <section class="bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-white/70 dark:border-slate-700/60 rounded-3xl p-5 shadow-xl shadow-slate-200/40 dark:shadow-black/30">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-slate-700/70">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100/90 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              No-Answer Divert Target
-            </span>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
-              जब क्लीनिक पर कॉल न उठे, तो इस नंबर पर कॉल जाएगा:
-            </p>
-          </div>
-          <div class="flex items-center gap-2 bg-slate-100/90 dark:bg-slate-800/90 px-3.5 py-2 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 self-start sm:self-center">
-            <span class="font-mono text-base sm:text-lg font-bold tracking-wider text-slate-900 dark:text-white">8425861010</span>
-            <button 
-              type="button" 
-              onclick="copyCode('8425861010', 'Target number copied!')"
-              title="Copy Number"
-              class="p-1.5 rounded-xl text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:bg-white dark:hover:bg-slate-700 transition"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Clear Step-by-Step Instructions -->
-        <div class="mt-4 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-2xl p-3.5 flex items-start gap-3">
-          <div class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
-            !
-          </div>
-          <div class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <p class="font-semibold text-slate-900 dark:text-white">
-              कैसे इस्तेमाल करें (How to Use):
-            </p>
-            <p class="mt-0.5">
-              नीचे दिए गए बटन पर टैप करें और फोन डायलर खुलने पर <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold text-xs">📞 Green Call</span> बटन दबाएं।
-            </p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Tap a button below, select your clinic SIM if prompted, and press the <strong>Green Call</strong> icon to confirm.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Primary Action Buttons Container -->
-      <section class="space-y-4">
-        
-        <!-- 1. ACTIVATE UNANSWERED CALL FORWARDING (Emerald Green) -->
-        <div class="bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-white/70 dark:border-slate-700/60 rounded-3xl p-4 shadow-xl shadow-emerald-900/5 dark:shadow-black/30 transition-all">
-          <a 
-            href="tel:*61*8425861010%23"
-            class="group relative flex items-center justify-between w-full p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.98]"
-          >
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <!-- Phone Forwarded Icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="18 2 22 6 18 10"/>
-                  <line x1="14" y1="6" x2="22" y2="6"/>
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-              </div>
-              <div class="text-left">
-                <span class="block text-base sm:text-lg font-bold tracking-tight leading-snug">
-                  Activate Call Forwarding
-                </span>
-                <span class="block text-xs sm:text-sm text-emerald-100 font-medium">
-                  कॉल फॉरवर्डिंग चालू करें (No Answer)
-                </span>
-              </div>
-            </div>
-            <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- MMI Code & Copy Fallback Bar -->
-          <div class="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between px-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-500 dark:text-slate-400">MMI Code:</span>
-              <code class="font-mono text-xs sm:text-sm font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 select-all">*61*8425861010#</code>
-            </div>
-            <button 
-              type="button"
-              onclick="copyCode('*61*8425861010#', 'Activation code *61*8425861010# copied!')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              Copy Code
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. DEACTIVATE CALL FORWARDING (Crimson Red) -->
-        <div class="bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-white/70 dark:border-slate-700/60 rounded-3xl p-4 shadow-xl shadow-rose-900/5 dark:shadow-black/30 transition-all">
-          <a 
-            href="tel:%23%2361%23"
-            class="group relative flex items-center justify-between w-full p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-crimson-600 hover:from-rose-700 hover:to-red-700 text-white shadow-lg shadow-rose-500/30 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.98]"
-          >
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <!-- Phone Off Icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
-                  <line x1="23" y1="1" x2="1" y2="23"/>
-                </svg>
-              </div>
-              <div class="text-left">
-                <span class="block text-base sm:text-lg font-bold tracking-tight leading-snug">
-                  Deactivate Forwarding
-                </span>
-                <span class="block text-xs sm:text-sm text-rose-100 font-medium">
-                  कॉल फॉरवर्डिंग बंद करें (Turn Off)
-                </span>
-              </div>
-            </div>
-            <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- MMI Code & Copy Fallback Bar -->
-          <div class="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between px-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-500 dark:text-slate-400">MMI Code:</span>
-              <code class="font-mono text-xs sm:text-sm font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-rose-600 dark:text-rose-400 select-all">##61#</code>
-            </div>
-            <button 
-              type="button"
-              onclick="copyCode('##61#', 'Deactivation code ##61# copied!')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              Copy Code
-            </button>
-          </div>
-        </div>
-
-        <!-- 3. CHECK STATUS (Slate / Blue) -->
-        <div class="bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-white/70 dark:border-slate-700/60 rounded-3xl p-4 shadow-xl shadow-sky-900/5 dark:shadow-black/30 transition-all">
-          <a 
-            href="tel:*%2361%23"
-            class="group relative flex items-center justify-between w-full p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-700 via-blue-700 to-indigo-700 hover:from-slate-800 hover:to-indigo-800 text-white shadow-lg shadow-blue-500/25 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.98]"
-          >
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <!-- Status / Info Phone Icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="12" y1="16" x2="12" y2="12"/>
-                  <line x1="12" y1="8" x2="12.01" y2="8"/>
-                </svg>
-              </div>
-              <div class="text-left">
-                <span class="block text-base sm:text-lg font-bold tracking-tight leading-snug">
-                  Check Forwarding Status
-                </span>
-                <span class="block text-xs sm:text-sm text-sky-100 font-medium">
-                  स्टेटस चेक करें (चालू है या बंद)
-                </span>
-              </div>
-            </div>
-            <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- MMI Code & Copy Fallback Bar -->
-          <div class="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between px-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-500 dark:text-slate-400">MMI Code:</span>
-              <code class="font-mono text-xs sm:text-sm font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 select-all">*#61#</code>
-            </div>
-            <button 
-              type="button"
-              onclick="copyCode('*#61#', 'Status code *#61# copied!')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              Copy Code
-            </button>
-          </div>
-        </div>
-
-        <!-- 4. OPTIONAL 15-SECOND RING TIMEOUT CARD -->
-        <div class="bg-white/65 dark:bg-slate-900/55 backdrop-blur-xl border border-white/60 dark:border-slate-700/50 rounded-3xl p-4 shadow-md">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-teal-500/15 text-teal-700 dark:text-teal-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-              </span>
-              <div>
-                <h2 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
-                  Optional: 15-Second Ring Timeout
-                </h2>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                  ठीक 15 सेकंड घंटी बजने के बाद कॉल डायवर्ट करें
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <a 
-              href="tel:*61*8425861010*11*15%23"
-              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600/90 hover:bg-teal-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-[0.98]"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-              Set 15s Timeout (*61*...*15#)
-            </a>
-            <button 
-              type="button"
-              onclick="copyCode('*61*8425861010*11*15#', '15-second timeout code copied!')"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              Copy
-            </button>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- Browser Compatibility Note -->
-      <div class="text-center px-3">
-        <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-          💡 <strong>Tip:</strong> यदि आपके फोन का ब्राउज़र डायलर में <code>#</code> चिह्न हटा देता है, तो <strong>Copy Code</strong> पर क्लिक करें और फोन के डायलर में पेस्ट करके कॉल करें।
-        </p>
+      <div class="header-actions">
+        <button class="icon-btn" id="qrOpenBtn" title="Show QR Code">📱</button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">☀️</button>
       </div>
+    </div>
 
-    </main>
+    <!-- Locked Number HUD -->
+    <div class="target-hud">
+      <div class="target-info">
+        <span>Divert Destination (Fixed)</span>
+        <div class="target-number">8425861010</div>
+      </div>
+      <div class="lock-pill">🔒 Verified</div>
+    </div>
 
-    <!-- Footer Branding -->
-    <footer class="mt-8 pt-4 border-t border-slate-200/60 dark:border-slate-800/80 text-center">
-      <p class="text-xs font-medium text-slate-500 dark:text-slate-400 tracking-wide">
-        SAGAR VISHWAKARMA IT Support · ResearchAyu
-      </p>
-    </footer>
+    <!-- Forwarding Condition Tabs -->
+    <div class="section-label">
+      <span>1. Condition चुनें (कब कॉल डायवर्ट हो)</span>
+      <span id="modeCodeTag">*61*</span>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-prefix="61" data-label="No Answer">No Answer</button>
+      <button class="mode-tab" data-prefix="67" data-label="When Busy">When Busy</button>
+      <button class="mode-tab" data-prefix="62" data-label="Unreachable">Not Reachable</button>
+    </div>
 
-  </div>
+    <!-- Ring Delay Selector (Visible for No Answer) -->
+    <div id="delaySection">
+      <div class="section-label">
+        <span>2. Ring Time चुनें (कितनी देर बाद फॉरवर्ड हो)</span>
+        <span id="delayTag">Default (~20s)</span>
+      </div>
+      <div class="delay-row">
+        <button class="delay-pill active" data-sec="default">Default</button>
+        <button class="delay-pill" data-sec="10">10 Sec</button>
+        <button class="delay-pill" data-sec="15">15 Sec</button>
+        <button class="delay-pill" data-sec="30">30 Sec</button>
+      </div>
+    </div>
 
-  <!-- Toast Notification Banner -->
-  <div 
-    id="toast" 
-    role="status" 
-    aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
-  >
-    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 shadow-2xl backdrop-blur-md border border-slate-700/50 dark:border-slate-200">
-      <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </span>
-      <span id="toastMessage" class="text-xs sm:text-sm font-semibold whitespace-nowrap">Code copied!</span>
+    <!-- Primary Activate CTA -->
+    <div class="rainbow-wrap">
+      <a href="tel:*61*8425861010%23" id="activateBtn" class="primary-btn">
+        <div class="btn-left">
+          <strong id="activateTitle">Activate Call Forwarding</strong>
+          <span id="activeCodeDisplay">*61*8425861010#</span>
+        </div>
+        <div class="dial-badge">📞 Dial</div>
+      </a>
+    </div>
+
+    <!-- Secondary Controls -->
+    <div class="action-grid">
+      <a href="tel:%23%2361%23" id="deactivateBtn" class="sec-btn danger">
+        <strong>🛑 Turn Off Divert</strong>
+        <span id="deactivateCodeDisplay">##61#</span>
+      </a>
+      <a href="tel:*%2361%23" id="statusBtn" class="sec-btn info">
+        <strong>🔍 Check Status</strong>
+        <span id="statusCodeDisplay">*#61#</span>
+      </a>
+    </div>
+
+    <!-- Utility Bar -->
+    <div class="util-strip">
+      <button class="util-btn" id="copyCodeBtn">📋 Copy Code</button>
+      <button class="util-btn" id="waShareBtn">💬 WhatsApp</button>
+      <button class="util-btn" id="resetAllOffBtn">🧹 Off All (##002#)</button>
+    </div>
+
+    <!-- Bilingual Quick Guide & Activity Log -->
+    <div class="info-card">
+      <h3>
+        <span>📌 एडमिन स्टाफ के लिए निर्देश</span>
+        <span style="font-size:11px; color:var(--accent-green);">1-Click Ready</span>
+      </h3>
+      <ul class="steps-list">
+        <li>1. ऊपर हरे रंग के <strong>Activate Call Forwarding</strong> बटन पर टैप करें।</li>
+        <li>2. फोन का डायलर खुलते ही <strong>Call (हरा बटन)</strong> दबा दें।</li>
+        <li>3. स्क्रीन पर <strong>"Registration was successful"</strong> का मैसेज आते ही कॉल <strong>8425861010</strong> पर सेट हो जाएगी।</li>
+      </ul>
+      <div class="log-box">
+        <span>Last Action:</span>
+        <strong id="lastActionText">Ready to activate</strong>
+      </div>
+    </div>
+
+    <div class="footer-brand">
+      Powered by <a href="https://sagarws.in" target="_blank" rel="noopener">SAGAR Websoft</a> • Clinic IT Utility
     </div>
   </div>
 
-  <!-- Interactive Scripts -->
+  <!-- Toast -->
+  <div class="toast" id="toast">Code copied!</div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-card">
+      <h3 style="font-size:16px;">Scan to Open on Staff Phone</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-top:4px;">दूसरे स्टाफ के फोन के कैमरे से स्कैन करें</p>
+      <div class="qr-frame">
+        <img id="qrImg" alt="Page QR Code" />
+      </div>
+      <p style="font-size:11px; color:#cbd5e1;">Target: <strong>8425861010</strong></p>
+      <button class="close-modal" id="qrCloseBtn">Close</button>
+    </div>
+  </div>
+
   <script>
-    // 1. Theme Initialization & Toggle Logic
-    const htmlElement = document.documentElement;
-    const themeToggleBtn = document.getElementById('themeToggle');
+    const TARGET_NUMBER = "8425861010";
+    let currentPrefix = "61";
+    let currentDelay = "default";
 
-    // Check saved preference or system preference on load
-    (function initTheme() {
-      try {
-        const savedTheme = localStorage.getItem('clinic_cf_theme');
-        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          htmlElement.classList.add('dark');
-        } else {
-          htmlElement.classList.remove('dark');
-        }
-      } catch (e) {
-        // Fallback safely if localStorage is restricted
-      }
-    })();
+    const activateBtn = document.getElementById("activateBtn");
+    const deactivateBtn = document.getElementById("deactivateBtn");
+    const statusBtn = document.getElementById("statusBtn");
+    const activeCodeDisplay = document.getElementById("activeCodeDisplay");
+    const deactivateCodeDisplay = document.getElementById("deactivateCodeDisplay");
+    const statusCodeDisplay = document.getElementById("statusCodeDisplay");
+    const activateTitle = document.getElementById("activateTitle");
+    const modeCodeTag = document.getElementById("modeCodeTag");
+    const delaySection = document.getElementById("delaySection");
+    const delayTag = document.getElementById("delayTag");
+    const lastActionText = document.getElementById("lastActionText");
+    const toast = document.getElementById("toast");
 
-    themeToggleBtn.addEventListener('click', () => {
-      const isDark = htmlElement.classList.toggle('dark');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function logAction(label) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const entry = `${label} (${timeStr})`;
+      lastActionText.textContent = entry;
       try {
-        localStorage.setItem('clinic_cf_theme', isDark ? 'dark' : 'light');
+        localStorage.setItem("clinic_cf_last_action", entry);
       } catch (e) {}
+    }
+
+    function encodeTel(mmi) {
+      return "tel:" + mmi.replace(/#/g, "%23");
+    }
+
+    function updateCodes() {
+      let activateMmi = `*${currentPrefix}*${TARGET_NUMBER}#`;
+      if (currentPrefix === "61" && currentDelay !== "default") {
+        activateMmi = `*61*${TARGET_NUMBER}*11*${currentDelay}#`;
+      }
+
+      const deactivateMmi = `##${currentPrefix}#`;
+      const statusMmi = `*#${currentPrefix}#`;
+
+      activeCodeDisplay.textContent = activateMmi;
+      deactivateCodeDisplay.textContent = deactivateMmi;
+      statusCodeDisplay.textContent = statusMmi;
+      modeCodeTag.textContent = `*${currentPrefix}*`;
+
+      activateBtn.href = encodeTel(activateMmi);
+      deactivateBtn.href = encodeTel(deactivateMmi);
+      statusBtn.href = encodeTel(statusMmi);
+
+      delaySection.style.display = currentPrefix === "61" ? "block" : "none";
+    }
+
+    // Mode Tabs
+    document.querySelectorAll(".mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentPrefix = tab.dataset.prefix;
+        activateTitle.textContent = `Activate (${tab.dataset.label})`;
+        updateCodes();
+      });
     });
 
-    // 2. Copy MMI Code to Clipboard with Toast Feedback
-    let toastTimer = null;
+    // Delay Pills
+    document.querySelectorAll(".delay-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".delay-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentDelay = pill.dataset.sec;
+        delayTag.textContent = currentDelay === "default" ? "Default (~20s)" : `${currentDelay} Seconds`;
+        updateCodes();
+      });
+    });
 
-    function copyCode(textToCopy, feedbackMessage) {
-      // Create temporary textarea for reliable iFrame/mobile copying via execCommand
-      const tempInput = document.createElement('textarea');
-      tempInput.value = textToCopy;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.left = '-9999px';
-      document.body.appendChild(tempInput);
+    // Track Dial Clicks
+    activateBtn.addEventListener("click", () => {
+      logAction("Dialed Activate");
+      showToast("Dialer खुल रहा है — Call बटन दबाएं");
+    });
 
-      tempInput.select();
-      tempInput.setSelectionRange(0, 99999);
+    deactivateBtn.addEventListener("click", () => {
+      logAction("Dialed Turn Off");
+      showToast("Dialer खुल रहा है — Call दबाकर बंद करें");
+    });
 
-      let copied = false;
+    statusBtn.addEventListener("click", () => {
+      logAction("Checked Status");
+      showToast("Status चेक करने के लिए Call दबाएं");
+    });
+
+    // Copy Active Code
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      const code = activeCodeDisplay.textContent;
       try {
-        copied = document.execCommand('copy');
+        await navigator.clipboard.writeText(code);
+        showToast(`Copied: ${code}`);
       } catch (err) {
-        copied = false;
+        showToast(`Code: ${code}`);
       }
-      document.body.removeChild(tempInput);
+    });
 
-      // Show toast notification
-      showToast(copied ? feedbackMessage : 'Select & copy code manually: ' + textToCopy);
-    }
+    // WhatsApp Share
+    document.getElementById("waShareBtn").addEventListener("click", () => {
+      const pageUrl = window.location.href;
+      const text = `🏥 *Clinic Call Forwarding (8425861010)*\n\nकॉल फॉरवर्डिंग चालू या बंद करने के लिए नीचे दिए लिंक पर क्लिक करें:\n${pageUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toastMessage');
+    // Master Off All (##002#)
+    document.getElementById("resetAllOffBtn").addEventListener("click", () => {
+      logAction("Dialed Off All (##002#)");
+      showToast("सभी फॉरवर्डिंग बंद करने के लिए Call दबाएं");
+      window.location.href = "tel:%23%23002%23";
+    });
 
-      toastMessage.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
+    // Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙" : "☀️";
+    });
 
-      if (toastTimer) {
-        clearTimeout(toastTimer);
-      }
+    // QR Code Modal
+    const qrModal = document.getElementById("qrModal");
+    const qrImg = document.getElementById("qrImg");
+    document.getElementById("qrOpenBtn").addEventListener("click", () => {
+      const url = encodeURIComponent(window.location.href);
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
+      qrModal.classList.add("open");
+    });
+    document.getElementById("qrCloseBtn").addEventListener("click", () => {
+      qrModal.classList.remove("open");
+    });
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.remove("open");
+    });
 
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2800);
-    }
+    // Restore Last Action
+    try {
+      const saved = localStorage.getItem("clinic_cf_last_action");
+      if (saved) lastActionText.textContent = saved;
+    } catch (e) {}
+
+    updateCodes();
   </script>
 </body>
 </html>
