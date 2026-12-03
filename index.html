@@ -3,218 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060913" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>ResearchAyu Call Forwarding Link | SAGAR VISHWAKARMA (IT Department)</title>
+  <meta name="description" content="One-Tap Call Forwarding Control Panel for ResearchAyu Clinic Staff (8425861010)" />
+  <meta property="og:title" content="ResearchAyu Call Forwarding Link | SAGAR VISHWAKARMA (IT Department)" />
+  <meta property="og:description" content="One-Tap Call Forwarding Control Panel for ResearchAyu Clinic Staff (8425861010)" />
+  <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg-grad-1: #070b19;
-      --bg-grad-2: #0f172a;
-      --glass-bg: rgba(17, 25, 40, 0.72);
-      --glass-card: rgba(30, 41, 59, 0.55);
+      --bg-base: #060913;
+      --bg-mesh-1: rgba(16, 185, 129, 0.22);
+      --bg-mesh-2: rgba(59, 130, 246, 0.25);
+      --bg-mesh-3: rgba(139, 92, 246, 0.16);
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --glass-shell: rgba(13, 19, 34, 0.74);
+      --glass-card: rgba(24, 34, 56, 0.58);
+      --glass-card-strong: rgba(30, 41, 66, 0.78);
       --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent-green: #10b981;
-      --accent-green-glow: rgba(16, 185, 129, 0.35);
-      --accent-red: #ef4444;
+      --accent-green-soft: rgba(16, 185, 129, 0.15);
+      --accent-green-glow: rgba(16, 185, 129, 0.38);
+      --accent-red: #f43f5e;
+      --accent-red-soft: rgba(244, 63, 94, 0.12);
       --accent-blue: #3b82f6;
-      --accent-amber: #f59e0b;
-      --pill-bg: rgba(255, 255, 255, 0.06);
-      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --accent-blue-soft: rgba(59, 130, 246, 0.14);
+      --pill-track: rgba(255, 255, 255, 0.05);
+      --shadow-shell: 0 28px 65px rgba(0, 0, 0, 0.65);
     }
 
     [data-theme="light"] {
-      --bg-grad-1: #e0e7ff;
-      --bg-grad-2: #f8fafc;
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-card: rgba(255, 255, 255, 0.65);
-      --glass-border: rgba(15, 23, 42, 0.1);
+      --bg-base: #eef2ff;
+      --bg-mesh-1: rgba(16, 185, 129, 0.18);
+      --bg-mesh-2: rgba(59, 130, 246, 0.2);
+      --bg-mesh-3: rgba(99, 102, 241, 0.14);
+      --grid-line: rgba(15, 23, 42, 0.035);
+      --glass-shell: rgba(255, 255, 255, 0.82);
+      --glass-card: rgba(255, 255, 255, 0.72);
+      --glass-card-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent-green: #059669;
+      --accent-green-soft: rgba(5, 150, 105, 0.12);
       --accent-green-glow: rgba(5, 150, 105, 0.25);
-      --accent-red: #dc2626;
+      --accent-red: #e11d48;
+      --accent-red-soft: rgba(225, 29, 72, 0.09);
       --accent-blue: #2563eb;
-      --accent-amber: #d97706;
-      --pill-bg: rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+      --accent-blue-soft: rgba(37, 99, 235, 0.1);
+      --pill-track: rgba(15, 23, 42, 0.055);
+      --shadow-shell: 0 24px 50px rgba(15, 23, 42, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.22), transparent 40%),
-                  radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.18), transparent 45%),
-                  linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-mesh-2), transparent 42%),
+        radial-gradient(circle at 88% 85%, var(--bg-mesh-1), transparent 45%),
+        radial-gradient(circle at 50% 45%, var(--bg-mesh-3), transparent 55%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
       color: var(--text-main);
       display: flex;
       justify-content: center;
       padding: 16px 14px 36px;
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     .app-shell {
       width: 100%;
       max-width: 460px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: var(--glass-shell);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
       border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      padding: 20px 18px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-shell), var(--glass-highlight);
+      border-radius: 30px;
+      padding: 20px 18px 22px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Top Header */
+    /* Subtle top ambient sheen */
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: 15%;
+      right: 15%;
+      height: 100px;
+      background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Header */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
     }
 
     .brand-badge {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
-    .pulse-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #3b82f6);
+    .logo-orb {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 55%, #3b82f6 100%);
       display: grid;
       place-items: center;
-      font-size: 19px;
       color: #fff;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
     .brand-text h1 {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-text p {
       font-size: 11.5px;
       color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       border: 1px solid var(--glass-border);
-      background: var(--pill-bg);
+      background: var(--glass-card);
+      box-shadow: var(--glass-highlight);
       color: var(--text-main);
       display: grid;
       place-items: center;
-      font-size: 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
     }
 
     .icon-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.9);
     }
 
-    /* Locked Target Number HUD */
-    .target-hud {
+    /* Full-Name Spring Language Switcher */
+    .lang-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--pill-track);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 4px;
+      margin-bottom: 15px;
+    }
+
+    .lang-glider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .lang-opt {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+      text-align: center;
+    }
+
+    .lang-opt.active {
+      color: #ffffff;
+    }
+
+    /* Live Call Routing Visualizer HUD */
+    .routing-hud {
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 14px 16px;
+      box-shadow: var(--glass-highlight);
+      border-radius: 22px;
+      padding: 15px 16px;
       margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .routing-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 10px;
     }
 
-    .target-info span {
-      display: block;
+    .routing-label {
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .target-number {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-green);
     }
 
     .lock-pill {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
+      background: var(--accent-green-soft);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--accent-green);
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    /* Mode Selector Tabs */
-    .section-label {
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--pill-track);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 10px 12px;
+    }
+
+    .flow-node {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11.5px;
       font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .flow-stream {
+      flex: 1;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.25);
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .flow-stream::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent-green), #3b82f6, transparent);
+      animation: signalFlow 1.8s linear infinite;
+    }
+
+    @keyframes signalFlow {
+      0% { left: -45%; }
+      100% { left: 100%; }
+    }
+
+    .target-number-display {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-green);
+      text-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Section Labels */
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 0 2px;
     }
 
+    .code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--pill-track);
+      border: 1px solid var(--glass-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--text-main);
+    }
+
+    /* Spring Condition Tabs */
     .mode-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--pill-bg);
-      padding: 5px;
+      background: var(--pill-track);
+      padding: 4px;
       border-radius: 16px;
       border: 1px solid var(--glass-border);
       margin-bottom: 14px;
     }
 
+    .mode-glider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 12px;
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), var(--glass-highlight);
+      transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+      pointer-events: none;
+    }
+
     .mode-tab {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 9px 6px;
+      padding: 9px 4px;
       border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: color 0.25s ease;
       text-align: center;
+      line-height: 1.25;
     }
 
     .mode-tab.active {
-      background: var(--glass-card);
       color: var(--text-main);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      border: 1px solid var(--glass-border);
     }
 
     /* Ring Delay Pills */
@@ -229,30 +402,31 @@
       padding: 8px 4px;
       border-radius: 12px;
       border: 1px solid var(--glass-border);
-      background: var(--pill-bg);
+      background: var(--glass-card);
       color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
       transition: all 0.2s ease;
     }
 
     .delay-pill.active {
-      background: rgba(59, 130, 246, 0.18);
+      background: var(--accent-blue-soft);
       border-color: var(--accent-blue);
       color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
     }
 
-    /* Rainbow Glow Primary CTA Wrapper */
+    /* Primary Rainbow Glow CTA */
     .rainbow-wrap {
       position: relative;
-      border-radius: 22px;
+      border-radius: 23px;
       padding: 2px;
-      background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6, #ec4899, #10b981);
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6, #8b5cf6, #10b981);
       background-size: 300% 300%;
-      animation: rainbowShift 4s linear infinite;
-      box-shadow: 0 10px 30px var(--accent-green-glow);
+      animation: rainbowShift 4.5s linear infinite;
+      box-shadow: 0 12px 32px var(--accent-green-glow);
       margin-bottom: 12px;
     }
 
@@ -265,83 +439,126 @@
     .primary-btn {
       width: 100%;
       border: none;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #059669, #10b981);
+      border-radius: 21px;
+      background: linear-gradient(135deg, #047857 0%, #059669 45%, #10b981 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      padding: 16px 18px;
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .primary-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-20deg);
+      animation: ctaShine 3.6s ease-in-out infinite;
+    }
+
+    @keyframes ctaShine {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
     }
 
     .primary-btn:active {
-      transform: scale(0.985);
+      transform: scale(0.975);
     }
 
     .btn-left strong {
       display: block;
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 800;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+      letter-spacing: -0.1px;
     }
 
     .btn-left span {
+      display: inline-block;
       font-size: 12px;
-      opacity: 0.92;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 2px 8px;
+      border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.4px;
     }
 
     .dial-badge {
       background: rgba(255, 255, 255, 0.22);
-      padding: 8px 13px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
-    /* Secondary Action Grid */
+    /* Secondary Controls */
     .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .sec-btn {
       border-radius: 18px;
-      padding: 14px 12px;
+      padding: 13px 13px;
       border: 1px solid var(--glass-border);
       background: var(--glass-card);
+      box-shadow: var(--glass-highlight);
       color: var(--text-main);
       text-decoration: none;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
     .sec-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.965);
     }
 
     .sec-btn.danger {
-      border-color: rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(244, 63, 94, 0.35);
+      background: var(--accent-red-soft);
     }
 
     .sec-btn.info {
       border-color: rgba(59, 130, 246, 0.35);
-      background: rgba(59, 130, 246, 0.1);
+      background: var(--accent-blue-soft);
     }
 
-    .sec-btn strong {
-      font-size: 14px;
+    .sec-btn-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 700;
+    }
+
+    .sec-btn.danger .sec-btn-head svg {
+      color: var(--accent-red);
+    }
+
+    .sec-btn.info .sec-btn-head svg {
+      color: var(--accent-blue);
     }
 
     .sec-btn span {
@@ -350,57 +567,73 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Utility Strip (Copy, WhatsApp, QR) */
+    /* Utility Bar */
     .util-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .util-btn {
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 14px;
       border: 1px solid var(--glass-border);
-      background: var(--pill-bg);
+      background: var(--glass-card);
+      box-shadow: var(--glass-highlight);
       color: var(--text-main);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      text-align: center;
+      transition: transform 0.15s ease;
     }
 
     .util-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     /* Instructions & Activity Log Card */
     .info-card {
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 14px;
+      box-shadow: var(--glass-highlight);
+      border-radius: 20px;
+      padding: 14px 15px;
       margin-bottom: 12px;
     }
 
     .info-card h3 {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ready-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: var(--accent-green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .steps-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 12.5px;
+      gap: 8px;
+      font-size: 12px;
       color: var(--text-muted);
       line-height: 1.45;
     }
@@ -415,40 +648,59 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 6px;
+      gap: 8px;
+      padding-top: 9px;
       border-top: 1px dashed var(--glass-border);
-      margin-top: 8px;
+      margin-top: 10px;
+    }
+
+    .log-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
     }
 
     .footer-brand {
       text-align: center;
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 10px;
+      margin-top: 12px;
+      line-height: 1.4;
     }
 
     .footer-brand a {
       color: var(--accent-blue);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #0f172a;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 11px 18px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
       opacity: 0;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 999;
       white-space: nowrap;
     }
@@ -462,8 +714,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(10px);
       display: none;
       place-items: center;
       padding: 20px;
@@ -475,10 +727,11 @@
     }
 
     .modal-card {
-      background: #1e293b;
+      background: #131c31;
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      border-radius: 26px;
       padding: 22px;
       max-width: 320px;
       width: 100%;
@@ -488,9 +741,10 @@
     .qr-frame {
       background: #fff;
       padding: 12px;
-      border-radius: 16px;
+      border-radius: 18px;
       display: inline-block;
       margin: 14px 0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
     .qr-frame img {
@@ -503,9 +757,9 @@
       margin-top: 8px;
       width: 100%;
       padding: 11px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: none;
-      background: #3b82f6;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
       color: #fff;
       font-weight: 700;
       cursor: pointer;
@@ -517,49 +771,92 @@
     <!-- Header -->
     <div class="top-bar">
       <div class="brand-badge">
-        <div class="pulse-icon">🏥</div>
+        <div class="logo-orb" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="14" y1="10" x2="21" y2="3"/>
+          </svg>
+        </div>
         <div class="brand-text">
-          <h1>Clinic Call Divert</h1>
-          <p>Admin One-Tap Control Panel</p>
+          <h1 id="appTitle">ResearchAyu Call Divert</h1>
+          <p id="appSubtitle">Clinic Staff One-Tap Panel</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="qrOpenBtn" title="Show QR Code">📱</button>
-        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">☀️</button>
+        <button class="icon-btn" id="qrOpenBtn" title="Show QR Code" aria-label="Show QR Code">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Locked Number HUD -->
-    <div class="target-hud">
-      <div class="target-info">
-        <span>Divert Destination (Fixed)</span>
-        <div class="target-number">8425861010</div>
+    <!-- Full-Name Spring Language Switcher -->
+    <div class="lang-bar" role="group" aria-label="Select Language">
+      <div class="lang-glider" id="langGlider"></div>
+      <button class="lang-opt active" data-lang="en" data-idx="0">English</button>
+      <button class="lang-opt" data-lang="hi" data-idx="1">हिंदी</button>
+      <button class="lang-opt" data-lang="mr" data-idx="2">मराठी</button>
+    </div>
+
+    <!-- Live Call Routing Visualizer HUD -->
+    <div class="routing-hud">
+      <div class="routing-top">
+        <span class="routing-label" id="targetLabel">Divert Destination (Fixed)</span>
+        <span class="lock-pill" id="verifiedBadge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="verifiedText">Verified</span>
+        </span>
       </div>
-      <div class="lock-pill">🔒 Verified</div>
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span id="flowSource">Clinic</span>
+        </div>
+        <div class="flow-stream"></div>
+        <div class="target-number-display">8425861010</div>
+      </div>
     </div>
 
     <!-- Forwarding Condition Tabs -->
     <div class="section-label">
-      <span>1. Condition चुनें (कब कॉल डायवर्ट हो)</span>
-      <span id="modeCodeTag">*61*</span>
+      <span id="condLabel">1. Select Condition</span>
+      <span class="code-chip" id="modeCodeTag">*61*</span>
     </div>
     <div class="mode-tabs">
-      <button class="mode-tab active" data-prefix="61" data-label="No Answer">No Answer</button>
-      <button class="mode-tab" data-prefix="67" data-label="When Busy">When Busy</button>
-      <button class="mode-tab" data-prefix="62" data-label="Unreachable">Not Reachable</button>
+      <div class="mode-glider" id="modeGlider"></div>
+      <button class="mode-tab active" data-prefix="61" data-idx="0" id="tab61">No Answer</button>
+      <button class="mode-tab" data-prefix="67" data-idx="1" id="tab67">When Busy</button>
+      <button class="mode-tab" data-prefix="62" data-idx="2" id="tab62">Not Reachable</button>
     </div>
 
     <!-- Ring Delay Selector (Visible for No Answer) -->
     <div id="delaySection">
       <div class="section-label">
-        <span>2. Ring Time चुनें (कितनी देर बाद फॉरवर्ड हो)</span>
-        <span id="delayTag">Default (~20s)</span>
+        <span id="delayLabel">2. Select Ring Time</span>
+        <span class="code-chip" id="delayTag">Default (~20s)</span>
       </div>
       <div class="delay-row">
-        <button class="delay-pill active" data-sec="default">Default</button>
-        <button class="delay-pill" data-sec="10">10 Sec</button>
-        <button class="delay-pill" data-sec="15">15 Sec</button>
-        <button class="delay-pill" data-sec="30">30 Sec</button>
+        <button class="delay-pill active" data-sec="default" id="delayDef">Default</button>
+        <button class="delay-pill" data-sec="10" id="delay10">10 Sec</button>
+        <button class="delay-pill" data-sec="15" id="delay15">15 Sec</button>
+        <button class="delay-pill" data-sec="30" id="delay30">30 Sec</button>
       </div>
     </div>
 
@@ -567,51 +864,84 @@
     <div class="rainbow-wrap">
       <a href="tel:*61*8425861010%23" id="activateBtn" class="primary-btn">
         <div class="btn-left">
-          <strong id="activateTitle">Activate Call Forwarding</strong>
+          <strong id="activateTitle">Activate (No Answer)</strong>
           <span id="activeCodeDisplay">*61*8425861010#</span>
         </div>
-        <div class="dial-badge">📞 Dial</div>
+        <div class="dial-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="dialText">Dial</span>
+        </div>
       </a>
     </div>
 
     <!-- Secondary Controls -->
     <div class="action-grid">
       <a href="tel:%23%2361%23" id="deactivateBtn" class="sec-btn danger">
-        <strong>🛑 Turn Off Divert</strong>
+        <div class="sec-btn-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+          </svg>
+          <strong id="turnOffTitle">Turn Off Divert</strong>
+        </div>
         <span id="deactivateCodeDisplay">##61#</span>
       </a>
       <a href="tel:*%2361%23" id="statusBtn" class="sec-btn info">
-        <strong>🔍 Check Status</strong>
+        <div class="sec-btn-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <strong id="statusTitle">Check Status</strong>
+        </div>
         <span id="statusCodeDisplay">*#61#</span>
       </a>
     </div>
 
     <!-- Utility Bar -->
     <div class="util-strip">
-      <button class="util-btn" id="copyCodeBtn">📋 Copy Code</button>
-      <button class="util-btn" id="waShareBtn">💬 WhatsApp</button>
-      <button class="util-btn" id="resetAllOffBtn">🧹 Off All (##002#)</button>
+      <button class="util-btn" id="copyCodeBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="copyText">Copy Code</span>
+      </button>
+      <button class="util-btn" id="waShareBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span id="waText">WhatsApp</span>
+      </button>
+      <button class="util-btn" id="resetAllOffBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+        </svg>
+        <span id="offAllText">Off All</span>
+      </button>
     </div>
 
-    <!-- Bilingual Quick Guide & Activity Log -->
+    <!-- Trilingual Quick Guide & Dynamic Activity Log -->
     <div class="info-card">
       <h3>
-        <span>📌 एडमिन स्टाफ के लिए निर्देश</span>
-        <span style="font-size:11px; color:var(--accent-green);">1-Click Ready</span>
+        <span id="guideTitle">Instructions for ResearchAyu Clinic Staff</span>
+        <span class="ready-pill" id="readyBadge">1-Click Ready</span>
       </h3>
-      <ul class="steps-list">
-        <li>1. ऊपर हरे रंग के <strong>Activate Call Forwarding</strong> बटन पर टैप करें।</li>
-        <li>2. फोन का डायलर खुलते ही <strong>Call (हरा बटन)</strong> दबा दें।</li>
-        <li>3. स्क्रीन पर <strong>"Registration was successful"</strong> का मैसेज आते ही कॉल <strong>8425861010</strong> पर सेट हो जाएगी।</li>
+      <ul class="steps-list" id="stepsList">
+        <li>1. Tap the green <strong>Activate</strong> button above.</li>
+        <li>2. Press the green <strong>Call</strong> button once the phone dialer opens.</li>
+        <li>3. When <strong>"Registration was successful"</strong> appears, calls will divert to <strong>8425861010</strong>.</li>
       </ul>
       <div class="log-box">
-        <span>Last Action:</span>
-        <strong id="lastActionText">Ready to activate</strong>
+        <span id="lastActionLabel">Last Action:</span>
+        <span class="log-status">
+          <span class="status-dot"></span>
+          <strong id="lastActionText">Ready to activate</strong>
+        </span>
       </div>
     </div>
 
     <div class="footer-brand">
-      Powered by <a href="https://www.researchayu.com" target="_blank" rel="noopener">SAGAR VISHWAKARMA</a> • ResearchAyu IT Department
+      Powered by <a href="https://www.researchayu.com" target="_blank" rel="noopener">SAGAR VISHWAKARMA (IT Department)</a>
     </div>
   </div>
 
@@ -621,12 +951,12 @@
   <!-- QR Modal -->
   <div class="modal-backdrop" id="qrModal">
     <div class="modal-card">
-      <h3 style="font-size:16px;">Scan to Open on Staff Phone</h3>
-      <p style="font-size:12px; color:#94a3b8; margin-top:4px;">दूसरे स्टाफ के फोन के कैमरे से स्कैन करें</p>
+      <h3 style="font-size:16px;" id="qrTitle">Scan to Open on Staff Phone</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-top:4px;" id="qrSub">Scan using another staff phone's camera</p>
       <div class="qr-frame">
         <img id="qrImg" alt="Page QR Code" />
       </div>
-      <p style="font-size:11px; color:#cbd5e1;">Target: <strong>8425861010</strong></p>
+      <p style="font-size:11.5px; color:#cbd5e1;"><span id="qrTarget">Target:</span> <strong>8425861010</strong></p>
       <button class="close-modal" id="qrCloseBtn">Close</button>
     </div>
   </div>
@@ -635,6 +965,152 @@
     const TARGET_NUMBER = "8425861010";
     let currentPrefix = "61";
     let currentDelay = "default";
+    let currentLang = "en";
+    let lastActionData = null;
+
+    const i18n = {
+      en: {
+        appTitle: "ResearchAyu Call Divert",
+        appSubtitle: "Clinic Staff One-Tap Panel",
+        targetLabel: "Divert Destination (Fixed)",
+        verifiedText: "Verified",
+        flowSource: "Clinic",
+        condLabel: "1. Select Condition",
+        tab61: "No Answer",
+        tab67: "When Busy",
+        tab62: "Not Reachable",
+        delayLabel: "2. Select Ring Time",
+        delayDef: "Default",
+        delay10: "10 Sec",
+        delay15: "15 Sec",
+        delay30: "30 Sec",
+        delayDefaultText: "Default (~20s)",
+        delaySecText: (s) => `${s} Seconds`,
+        activatePrefix: "Activate",
+        dialText: "Dial",
+        turnOffTitle: "Turn Off Divert",
+        statusTitle: "Check Status",
+        copyText: "Copy Code",
+        waText: "WhatsApp",
+        offAllText: "Off All",
+        guideTitle: "Instructions for ResearchAyu Clinic Staff",
+        readyBadge: "1-Click Ready",
+        steps: [
+          `1. Tap the green <strong>Activate</strong> button above.`,
+          `2. Press the green <strong>Call</strong> button once the phone dialer opens.`,
+          `3. When <strong>"Registration was successful"</strong> appears, calls will divert to <strong>8425861010</strong>.`
+        ],
+        lastActionLabel: "Last Action:",
+        readyText: "Ready to activate",
+        toastActivate: "Opening dialer — Press Call to confirm",
+        toastOff: "Opening dialer — Press Call to turn off",
+        toastStatus: "Press Call to check forwarding status",
+        toastOffAll: "Press Call to turn off all forwarding (##002#)",
+        toastCopied: (c) => `Copied: ${c}`,
+        qrTitle: "Scan to Open on Staff Phone",
+        qrSub: "Scan using another staff phone's camera",
+        qrTarget: "Target:",
+        qrCloseBtn: "Close",
+        logActivate: "Dialed Activate",
+        logOff: "Dialed Turn Off",
+        logStatus: "Checked Status",
+        logOffAll: "Dialed Off All (##002#)"
+      },
+      hi: {
+        appTitle: "ResearchAyu कॉल फॉरवर्डिंग",
+        appSubtitle: "क्लिनिक स्टाफ वन-टैप पैनल",
+        targetLabel: "फॉरवर्ड नंबर (स्थायी रूप से लॉक)",
+        verifiedText: "सत्यापित",
+        flowSource: "क्लिनिक",
+        condLabel: "1. स्थिति चुनें (कब कॉल डायवर्ट हो)",
+        tab61: "कॉल न उठने पर",
+        tab67: "व्यस्त होने पर",
+        tab62: "पहुँच से बाहर",
+        delayLabel: "2. रिंग टाइम चुनें (कितनी देर बाद)",
+        delayDef: "डिफ़ॉल्ट",
+        delay10: "10 सेकंड",
+        delay15: "15 सेकंड",
+        delay30: "30 सेकंड",
+        delayDefaultText: "डिफ़ॉल्ट (~20 सेकंड)",
+        delaySecText: (s) => `${s} सेकंड`,
+        activatePrefix: "चालू करें",
+        dialText: "कॉल करें",
+        turnOffTitle: "फॉरवर्डिंग बंद करें",
+        statusTitle: "स्टेटस चेक करें",
+        copyText: "कोड कॉपी",
+        waText: "व्हाट्सएप",
+        offAllText: "सभी बंद",
+        guideTitle: "ResearchAyu क्लिनिक स्टाफ के लिए निर्देश",
+        readyBadge: "1-क्लिक तैयार",
+        steps: [
+          `1. ऊपर हरे रंग के <strong>चालू करें</strong> बटन पर टैप करें।`,
+          `2. फोन का डायलर खुलते ही हरा <strong>Call (कॉल)</strong> बटन दबा दें।`,
+          `3. स्क्रीन पर <strong>"Registration was successful"</strong> आते ही कॉल <strong>8425861010</strong> पर सेट हो जाएगी।`
+        ],
+        lastActionLabel: "अंतिम गतिविधि:",
+        readyText: "चालू करने के लिए तैयार",
+        toastActivate: "डायलर खुल रहा है — कॉल बटन दबाएं",
+        toastOff: "डायलर खुल रहा है — बंद करने के लिए कॉल दबाएं",
+        toastStatus: "स्टेटस देखने के लिए कॉल बटन दबाएं",
+        toastOffAll: "सभी फॉरवर्डिंग बंद करने के लिए कॉल दबाएं (##002#)",
+        toastCopied: (c) => `कोड कॉपी हो गया: ${c}`,
+        qrTitle: "स्टाफ के फोन में खोलने के लिए स्कैन करें",
+        qrSub: "दूसरे स्टाफ के फोन के कैमरे से स्कैन करें",
+        qrTarget: "नंबर:",
+        qrCloseBtn: "बंद करें",
+        logActivate: "चालू करने हेतु डायल किया",
+        logOff: "बंद करने हेतु डायल किया",
+        logStatus: "स्टेटस चेक किया",
+        logOffAll: "सभी बंद हेतु डायल (##002#)"
+      },
+      mr: {
+        appTitle: "ResearchAyu कॉल फॉरवर्डिंग",
+        appSubtitle: "क्लिनिक स्टाफ वन-टॅप पॅनेल",
+        targetLabel: "फॉरवर्ड नंबर (कायमस्वरूपी लॉक)",
+        verifiedText: "प्रमाणित",
+        flowSource: "क्लिनिक",
+        condLabel: "1. स्थिती निवडा (कॉल कधी डायव्हर्ट करायचा)",
+        tab61: "उत्तर न दिल्यास",
+        tab67: "व्यस्त असल्यास",
+        tab62: "संपर्कक्षेत्राबाहेर",
+        delayLabel: "2. रिंग टाइम निवडा (किती सेकंदांनी)",
+        delayDef: "डिफॉल्ट",
+        delay10: "10 सेकंद",
+        delay15: "15 सेकंद",
+        delay30: "30 सेकंद",
+        delayDefaultText: "डिफॉल्ट (~20 सेकंद)",
+        delaySecText: (s) => `${s} सेकंद`,
+        activatePrefix: "सुरू करा",
+        dialText: "कॉल करा",
+        turnOffTitle: "फॉरवर्डिंग बंद करा",
+        statusTitle: "स्टेटस तपासा",
+        copyText: "कोड कॉपी",
+        waText: "व्हॉट्सॲप",
+        offAllText: "सर्व बंद",
+        guideTitle: "ResearchAyu क्लिनिक स्टाफसाठी सूचना",
+        readyBadge: "1-क्लिक तयार",
+        steps: [
+          `1. वरील हिरव्या रंगाच्या <strong>सुरू करा</strong> बटनावर टॅप करा.`,
+          `2. फोनचा डायलर उघडताच हिरवे <strong>Call (कॉल)</strong> बटण दाबा.`,
+          `3. स्क्रीनवर <strong>"Registration was successful"</strong> मेसेज येताच कॉल <strong>8425861010</strong> वर सेट होईल.`
+        ],
+        lastActionLabel: "शेवटची कृती:",
+        readyText: "सुरू करण्यासाठी तयार",
+        toastActivate: "डायलर उघडत आहे — कॉल बटण दाबा",
+        toastOff: "डायलर उघडत आहे — बंद करण्यासाठी कॉल दाबा",
+        toastStatus: "स्टेटस तपासण्यासाठी कॉल बटण दाबा",
+        toastOffAll: "सर्व फॉरवर्डिंग बंद करण्यासाठी कॉल दाबा (##002#)",
+        toastCopied: (c) => `कोड कॉपी झाला: ${c}`,
+        qrTitle: "स्टाफच्या फोनवर उघडण्यासाठी स्कॅन करा",
+        qrSub: "दुसऱ्या स्टाफच्या फोनच्या कॅमेऱ्याने स्कॅन करा",
+        qrTarget: "नंबर:",
+        qrCloseBtn: "बंद करा",
+        logActivate: "सुरू करण्यासाठी डायल केले",
+        logOff: "बंद करण्यासाठी डायल केले",
+        logStatus: "स्टेटस तपासला",
+        logOffAll: "सर्व बंद करण्यासाठी डायल (##002#)"
+      }
+    };
 
     const activateBtn = document.getElementById("activateBtn");
     const deactivateBtn = document.getElementById("deactivateBtn");
@@ -647,7 +1123,15 @@
     const delaySection = document.getElementById("delaySection");
     const delayTag = document.getElementById("delayTag");
     const lastActionText = document.getElementById("lastActionText");
+    const langGlider = document.getElementById("langGlider");
+    const modeGlider = document.getElementById("modeGlider");
     const toast = document.getElementById("toast");
+
+    function hapticTap() {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(14); } catch (e) {}
+      }
+    }
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -655,13 +1139,23 @@
       setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    function logAction(label) {
+    function renderLastAction() {
+      const t = i18n[currentLang];
+      if (lastActionData && lastActionData.key && t[lastActionData.key]) {
+        lastActionText.textContent = `${t[lastActionData.key]} (${lastActionData.time})`;
+      } else {
+        lastActionText.textContent = t.readyText;
+      }
+    }
+
+    function logAction(actionKey) {
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const entry = `${label} (${timeStr})`;
-      lastActionText.textContent = entry;
+      lastActionData = { key: actionKey, time: timeStr };
+      renderLastAction();
       try {
-        localStorage.setItem("clinic_cf_last_action", entry);
+        localStorage.setItem("clinic_cf_action_obj", JSON.stringify(lastActionData));
+        localStorage.removeItem("clinic_cf_last_action");
       } catch (e) {}
     }
 
@@ -669,7 +1163,15 @@
       return "tel:" + mmi.replace(/#/g, "%23");
     }
 
+    function getModeName(prefix) {
+      const t = i18n[currentLang];
+      if (prefix === "61") return t.tab61;
+      if (prefix === "67") return t.tab67;
+      return t.tab62;
+    }
+
     function updateCodes() {
+      const t = i18n[currentLang];
       let activateMmi = `*${currentPrefix}*${TARGET_NUMBER}#`;
       if (currentPrefix === "61" && currentDelay !== "default") {
         activateMmi = `*61*${TARGET_NUMBER}*11*${currentDelay}#`;
@@ -678,10 +1180,13 @@
       const deactivateMmi = `##${currentPrefix}#`;
       const statusMmi = `*#${currentPrefix}#`;
 
+      activateTitle.textContent = `${t.activatePrefix} (${getModeName(currentPrefix)})`;
       activeCodeDisplay.textContent = activateMmi;
       deactivateCodeDisplay.textContent = deactivateMmi;
       statusCodeDisplay.textContent = statusMmi;
       modeCodeTag.textContent = `*${currentPrefix}*`;
+
+      delayTag.textContent = currentDelay === "default" ? t.delayDefaultText : t.delaySecText(currentDelay);
 
       activateBtn.href = encodeTel(activateMmi);
       deactivateBtn.href = encodeTel(deactivateMmi);
@@ -690,13 +1195,73 @@
       delaySection.style.display = currentPrefix === "61" ? "block" : "none";
     }
 
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+
+      const langIdxMap = { en: 0, hi: 1, mr: 2 };
+      langGlider.style.transform = `translateX(${(langIdxMap[lang] || 0) * 100}%)`;
+
+      document.querySelectorAll(".lang-opt").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.getElementById("appTitle").textContent = t.appTitle;
+      document.getElementById("appSubtitle").textContent = t.appSubtitle;
+      document.getElementById("targetLabel").textContent = t.targetLabel;
+      document.getElementById("verifiedText").textContent = t.verifiedText;
+      document.getElementById("flowSource").textContent = t.flowSource;
+      document.getElementById("condLabel").textContent = t.condLabel;
+      document.getElementById("tab61").textContent = t.tab61;
+      document.getElementById("tab67").textContent = t.tab67;
+      document.getElementById("tab62").textContent = t.tab62;
+      document.getElementById("delayLabel").textContent = t.delayLabel;
+      document.getElementById("delayDef").textContent = t.delayDef;
+      document.getElementById("delay10").textContent = t.delay10;
+      document.getElementById("delay15").textContent = t.delay15;
+      document.getElementById("delay30").textContent = t.delay30;
+      document.getElementById("dialText").textContent = t.dialText;
+      document.getElementById("turnOffTitle").textContent = t.turnOffTitle;
+      document.getElementById("statusTitle").textContent = t.statusTitle;
+      document.getElementById("copyText").textContent = t.copyText;
+      document.getElementById("waText").textContent = t.waText;
+      document.getElementById("offAllText").textContent = t.offAllText;
+      document.getElementById("guideTitle").textContent = t.guideTitle;
+      document.getElementById("readyBadge").textContent = t.readyBadge;
+      document.getElementById("lastActionLabel").textContent = t.lastActionLabel;
+      document.getElementById("qrTitle").textContent = t.qrTitle;
+      document.getElementById("qrSub").textContent = t.qrSub;
+      document.getElementById("qrTarget").textContent = t.qrTarget;
+      document.getElementById("qrCloseBtn").textContent = t.qrCloseBtn;
+
+      const stepsList = document.getElementById("stepsList");
+      stepsList.innerHTML = t.steps.map(s => `<li>${s}</li>`).join("");
+
+      try {
+        localStorage.setItem("clinic_cf_lang", lang);
+      } catch (e) {}
+
+      renderLastAction();
+      updateCodes();
+    }
+
+    // Trilingual Toggle
+    document.querySelectorAll(".lang-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hapticTap();
+        applyLanguage(btn.dataset.lang);
+      });
+    });
+
     // Mode Tabs
     document.querySelectorAll(".mode-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
+        hapticTap();
         document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         currentPrefix = tab.dataset.prefix;
-        activateTitle.textContent = `Activate (${tab.dataset.label})`;
+        modeGlider.style.transform = `translateX(${Number(tab.dataset.idx) * 100}%)`;
         updateCodes();
       });
     });
@@ -704,36 +1269,44 @@
     // Delay Pills
     document.querySelectorAll(".delay-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
+        hapticTap();
         document.querySelectorAll(".delay-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
         currentDelay = pill.dataset.sec;
-        delayTag.textContent = currentDelay === "default" ? "Default (~20s)" : `${currentDelay} Seconds`;
         updateCodes();
       });
     });
 
     // Track Dial Clicks
     activateBtn.addEventListener("click", () => {
-      logAction("Dialed Activate");
-      showToast("Dialer खुल रहा है — Call बटन दबाएं");
+      hapticTap();
+      const t = i18n[currentLang];
+      logAction("logActivate");
+      showToast(t.toastActivate);
     });
 
     deactivateBtn.addEventListener("click", () => {
-      logAction("Dialed Turn Off");
-      showToast("Dialer खुल रहा है — Call दबाकर बंद करें");
+      hapticTap();
+      const t = i18n[currentLang];
+      logAction("logOff");
+      showToast(t.toastOff);
     });
 
     statusBtn.addEventListener("click", () => {
-      logAction("Checked Status");
-      showToast("Status चेक करने के लिए Call दबाएं");
+      hapticTap();
+      const t = i18n[currentLang];
+      logAction("logStatus");
+      showToast(t.toastStatus);
     });
 
     // Copy Active Code
     document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      hapticTap();
       const code = activeCodeDisplay.textContent;
+      const t = i18n[currentLang];
       try {
         await navigator.clipboard.writeText(code);
-        showToast(`Copied: ${code}`);
+        showToast(t.toastCopied(code));
       } catch (err) {
         showToast(`Code: ${code}`);
       }
@@ -741,31 +1314,43 @@
 
     // WhatsApp Share
     document.getElementById("waShareBtn").addEventListener("click", () => {
+      hapticTap();
       const pageUrl = window.location.href;
-      const text = `🏥 *Clinic Call Forwarding (8425861010)*\n\nकॉल फॉरवर्डिंग चालू या बंद करने के लिए नीचे दिए लिंक पर क्लिक करें:\n${pageUrl}`;
+      const text = `🏥 *ResearchAyu Call Forwarding Link | SAGAR VISHWAKARMA (IT Department)*\n\nकॉल फॉरवर्डिंग (8425861010) चालू या बंद करने के लिए नीचे दिए लिंक पर क्लिक करें:\n${pageUrl}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     });
 
     // Master Off All (##002#)
     document.getElementById("resetAllOffBtn").addEventListener("click", () => {
-      logAction("Dialed Off All (##002#)");
-      showToast("सभी फॉरवर्डिंग बंद करने के लिए Call दबाएं");
+      hapticTap();
+      const t = i18n[currentLang];
+      logAction("logOffAll");
+      showToast(t.toastOffAll);
       window.location.href = "tel:%23%23002%23";
     });
 
     // Theme Toggle
     const themeToggle = document.getElementById("themeToggle");
+    const themeIconSun = document.getElementById("themeIconSun");
+    const themeIconMoon = document.getElementById("themeIconMoon");
+    const metaThemeColor = document.getElementById("metaThemeColor");
+
     themeToggle.addEventListener("click", () => {
+      hapticTap();
       const root = document.documentElement;
       const isDark = root.getAttribute("data-theme") === "dark";
-      root.setAttribute("data-theme", isDark ? "light" : "dark");
-      themeToggle.textContent = isDark ? "🌙" : "☀️";
+      const nextTheme = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", nextTheme);
+      themeIconSun.style.display = isDark ? "none" : "block";
+      themeIconMoon.style.display = isDark ? "block" : "none";
+      metaThemeColor.setAttribute("content", isDark ? "#eef2ff" : "#060913");
     });
 
     // QR Code Modal
     const qrModal = document.getElementById("qrModal");
     const qrImg = document.getElementById("qrImg");
     document.getElementById("qrOpenBtn").addEventListener("click", () => {
+      hapticTap();
       const url = encodeURIComponent(window.location.href);
       qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
       qrModal.classList.add("open");
@@ -777,13 +1362,20 @@
       if (e.target === qrModal) qrModal.classList.remove("open");
     });
 
-    // Restore Last Action
+    // Restore Saved Preferences
     try {
-      const saved = localStorage.getItem("clinic_cf_last_action");
-      if (saved) lastActionText.textContent = saved;
+      localStorage.removeItem("clinic_cf_last_action");
+      const savedObj = localStorage.getItem("clinic_cf_action_obj");
+      if (savedObj) {
+        lastActionData = JSON.parse(savedObj);
+      }
+      const savedLang = localStorage.getItem("clinic_cf_lang");
+      if (savedLang && i18n[savedLang]) {
+        currentLang = savedLang;
+      }
     } catch (e) {}
 
-    updateCodes();
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
