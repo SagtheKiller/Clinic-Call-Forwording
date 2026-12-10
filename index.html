@@ -813,4 +813,524 @@
         <div class="brand-badge">
           <div class="logo-orb" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="14" y1="10" x2="21" y2="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 id="appTitle">ResearchAyu Call Divert</h1>
+            <div class="brand-sub-row">
+              <span class="live-beacon"></span>
+              <p id="appSubtitle">Clinic Staff One-Tap Panel</p>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="qrOpenBtn" title="Show QR Code" aria-label="Show QR Code">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Name Language Switcher -->
+      <div class="lang-bar" role="group" aria-label="Select Language">
+        <div class="lang-glider" id="langGlider"></div>
+        <button class="lang-opt active" data-lang="en" data-idx="0">English</button>
+        <button class="lang-opt" data-lang="hi" data-idx="1">हिंदी</button>
+        <button class="lang-opt" data-lang="mr" data-idx="2">मराठी</button>
+      </div>
+
+      <!-- Call Routing Visualizer HUD -->
+      <div class="routing-hud">
+        <div class="telemetry-meta">
+          <span>SYS // NO-ANSWER DIVERT (*61*)</span>
+          <span style="display:inline-flex; align-items:center; gap:5px;">
+            <span>ACTIVE</span>
+            <span class="sig-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          </span>
+        </div>
+        <div class="routing-top">
+          <span class="routing-label" id="targetLabel">Divert Destination (Fixed)</span>
+          <span class="lock-pill" id="verifiedBadge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span id="verifiedText">Verified</span>
+          </span>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-node">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span id="flowSource">Clinic</span>
+          </div>
+          <div class="flow-track">
+            <span class="flow-route-tag" id="flowModeBadge">No Answer</span>
+            <div class="flow-stream"></div>
+          </div>
+          <div class="target-number-display">8425861010</div>
+        </div>
+      </div>
+
+      <!-- Ring Delay Selector -->
+      <div>
+        <div class="section-label">
+          <span id="delayLabel">Select Ring Time (No Answer)</span>
+          <span class="code-chip" id="delayTag">Default (~20s)</span>
+        </div>
+        <div class="delay-track">
+          <div class="delay-glider" id="delayGlider"></div>
+          <button class="delay-pill active" data-sec="default" data-idx="0" id="delayDef">Default</button>
+          <button class="delay-pill" data-sec="10" data-idx="1" id="delay10">10 Sec</button>
+          <button class="delay-pill" data-sec="15" data-idx="2" id="delay15">15 Sec</button>
+          <button class="delay-pill" data-sec="30" data-idx="3" id="delay30">30 Sec</button>
+        </div>
+      </div>
+
+      <!-- 1. TURN ON Call Forwarding (No Answer) -->
+      <div class="rainbow-wrap">
+        <a href="tel:*61*8425861010%23" id="activateBtn" class="primary-btn">
+          <div class="btn-left">
+            <strong id="activateTitle">Turn On Divert (No Answer)</strong>
+            <span class="mmi-pill" id="activeCodeDisplay">*61*8425861010#</span>
+          </div>
+          <div class="dial-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span id="dialOnText">Turn On</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2. TURN OFF Call Forwarding (No Answer) -->
+      <a href="tel:%23%2361%23" id="deactivateBtn" class="turnoff-btn">
+        <div class="turnoff-left">
+          <div class="off-medallion">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div class="turnoff-text">
+            <strong id="turnOffTitle">Turn Off Divert (No Answer)</strong>
+            <span>##61#</span>
+          </div>
+        </div>
+        <div class="off-dial-badge">
+          <span id="dialOffText">Turn Off</span>
+        </div>
+      </a>
+
+      <!-- Utility Bar: Check Status, Copy Code, WhatsApp -->
+      <div class="util-strip">
+        <a href="tel:*%2361%23" id="statusBtn" class="util-btn status-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span id="statusText">Status (*#61#)</span>
+        </a>
+        <button class="util-btn" id="copyCodeBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copyText">Copy Code</span>
+        </button>
+        <button class="util-btn" id="waShareBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span id="waText">WhatsApp</span>
+        </button>
+      </div>
+
+      <!-- Trilingual Quick Guide & Dynamic Activity Log -->
+      <div class="info-card">
+        <h3>
+          <span id="guideTitle">Instructions for ResearchAyu Clinic Staff</span>
+          <span class="ready-pill" id="readyBadge">1-Click Ready</span>
+        </h3>
+        <ul class="steps-list" id="stepsList">
+          <li><span class="step-badge">01</span><span>Tap green <strong>Turn On Divert</strong> to forward unanswered calls to <strong>8425861010</strong>.</span></li>
+          <li><span class="step-badge">02</span><span>Tap red <strong>Turn Off Divert (##61#)</strong> whenever you want to stop call forwarding.</span></li>
+          <li><span class="step-badge">03</span><span>Press the green <strong>Call</strong> button in your phone dialer to confirm either action.</span></li>
+        </ul>
+        <div class="log-box">
+          <span id="lastActionLabel">Last Action:</span>
+          <span class="log-status">
+            <span class="status-dot"></span>
+            <strong id="lastActionText">Ready to activate</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-brand">
+        Powered by <a href="https://www.researchayu.com" target="_blank" rel="noopener">SAGAR VISHWAKARMA (IT Department)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Code copied!</div>
+
+  <!-- Staff Access Pass QR Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-card">
+      <div class="pass-chip">RESEARCHAYU // STAFF ACCESS PASS</div>
+      <h3 style="font-size:16px;" id="qrTitle">Scan to Open on Staff Phone</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-top:4px;" id="qrSub">Scan using another staff phone's camera</p>
+      <div class="qr-frame">
+        <img id="qrImg" alt="Page QR Code" />
+      </div>
+      <p style="font-size:11.5px; color:#cbd5e1;"><span id="qrTarget">Target:</span> <strong>8425861010</strong></p>
+      <button class="close-modal" id="qrCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_NUMBER = "8425861010";
+    let currentDelay = "default";
+    let currentLang = "en";
+    let lastActionData = null;
+
+    const i18n = {
+      en: {
+        appTitle: "ResearchAyu Call Divert",
+        appSubtitle: "Clinic Staff One-Tap Panel",
+        targetLabel: "Divert Destination (Fixed)",
+        verifiedText: "Verified",
+        flowSource: "Clinic",
+        flowModeBadge: "No Answer",
+        delayLabel: "Select Ring Time (No Answer)",
+        delayDef: "Default",
+        delay10: "10 Sec",
+        delay15: "15 Sec",
+        delay30: "30 Sec",
+        delayDefaultText: "Default (~20s)",
+        delaySecText: (s) => `${s} Seconds`,
+        activateTitle: "Turn On Divert (No Answer)",
+        dialOnText: "Turn On",
+        turnOffTitle: "Turn Off Divert (No Answer)",
+        dialOffText: "Turn Off",
+        statusText: "Status (*#61#)",
+        copyText: "Copy Code",
+        waText: "WhatsApp",
+        guideTitle: "Instructions for ResearchAyu Clinic Staff",
+        readyBadge: "1-Click Ready",
+        steps: [
+          `Tap green <strong>Turn On Divert</strong> to forward unanswered calls to <strong>8425861010</strong>.`,
+          `Tap red <strong>Turn Off Divert (##61#)</strong> whenever you want to stop call forwarding.`,
+          `Press the green <strong>Call</strong> button in your phone dialer to confirm either action.`
+        ],
+        lastActionLabel: "Last Action:",
+        readyText: "Ready to activate",
+        toastActivate: "Opening dialer — Press Call to Turn On",
+        toastOff: "Opening dialer — Press Call to Turn Off",
+        toastStatus: "Press Call to check No Answer status",
+        toastCopied: (c) => `Copied: ${c}`,
+        qrTitle: "Scan to Open on Staff Phone",
+        qrSub: "Scan using another staff phone's camera",
+        qrTarget: "Target:",
+        qrCloseBtn: "Close",
+        logActivate: "Turned On (*61*)",
+        logOff: "Turned Off (##61#)",
+        logStatus: "Checked Status (*#61#)"
+      },
+      hi: {
+        appTitle: "ResearchAyu कॉल फॉरवर्डिंग",
+        appSubtitle: "क्लिनिक स्टाफ वन-टैप पैनल",
+        targetLabel: "फॉरवर्ड नंबर (स्थायी रूप से लॉक)",
+        verifiedText: "सत्यापित",
+        flowSource: "क्लिनिक",
+        flowModeBadge: "कॉल न उठने पर",
+        delayLabel: "रिंग टाइम चुनें (कॉल न उठने पर)",
+        delayDef: "डिफ़ॉल्ट",
+        delay10: "10 सेकंड",
+        delay15: "15 सेकंड",
+        delay30: "30 सेकंड",
+        delayDefaultText: "डिफ़ॉल्ट (~20 सेकंड)",
+        delaySecText: (s) => `${s} सेकंड`,
+        activateTitle: "फॉरवर्डिंग चालू करें (No Answer)",
+        dialOnText: "चालू करें",
+        turnOffTitle: "फॉरवर्डिंग बंद करें (No Answer)",
+        dialOffText: "बंद करें",
+        statusText: "स्टेटस (*#61#)",
+        copyText: "कोड कॉपी",
+        waText: "व्हाट्सएप",
+        guideTitle: "ResearchAyu क्लिनिक स्टाफ के लिए निर्देश",
+        readyBadge: "1-क्लिक तैयार",
+        steps: [
+          `कॉल फॉरवर्डिंग शुरू करने के लिए हरे <strong>फॉरवर्डिंग चालू करें</strong> बटन पर टैप करें।`,
+          `कॉल फॉरवर्डिंग बंद करने के लिए लाल <strong>फॉरवर्डिंग बंद करें (##61#)</strong> बटन पर टैप करें।`,
+          `फोन डायलर खुलने पर हरा <strong>Call (कॉल)</strong> बटन दबाकर कन्फर्म करें।`
+        ],
+        lastActionLabel: "अंतिम गतिविधि:",
+        readyText: "चालू करने के लिए तैयार",
+        toastActivate: "डायलर खुल रहा है — चालू करने हेतु कॉल दबाएं",
+        toastOff: "डायलर खुल रहा है — बंद करने हेतु कॉल दबाएं",
+        toastStatus: "स्टेटस देखने के लिए कॉल बटन दबाएं",
+        toastCopied: (c) => `कोड कॉपी हो गया: ${c}`,
+        qrTitle: "स्टाफ के फोन में खोलने के लिए स्कैन करें",
+        qrSub: "दूसरे स्टाफ के फोन के कैमरे से स्कैन करें",
+        qrTarget: "नंबर:",
+        qrCloseBtn: "बंद करें",
+        logActivate: "चालू किया (*61*)",
+        logOff: "बंद किया (##61#)",
+        logStatus: "स्टेटस चेक किया (*#61#)"
+      },
+      mr: {
+        appTitle: "ResearchAyu कॉल फॉरवर्डिंग",
+        appSubtitle: "क्लिनिक स्टाफ वन-टॅप पॅनेल",
+        targetLabel: "फॉरवर्ड नंबर (कायमस्वरूपी लॉक)",
+        verifiedText: "प्रमाणित",
+        flowSource: "क्लिनिक",
+        flowModeBadge: "उत्तर न दिल्यास",
+        delayLabel: "रिंग टाइम निवडा (उत्तर न दिल्यास)",
+        delayDef: "डिफॉल्ट",
+        delay10: "10 सेकंद",
+        delay15: "15 सेकंद",
+        delay30: "30 सेकंद",
+        delayDefaultText: "डिफॉल्ट (~20 सेकंद)",
+        delaySecText: (s) => `${s} सेकंद`,
+        activateTitle: "फॉरवर्डिंग सुरू करा (No Answer)",
+        dialOnText: "सुरू करा",
+        turnOffTitle: "फॉरवर्डिंग बंद करा (No Answer)",
+        dialOffText: "बंद करा",
+        statusText: "स्टेटस (*#61#)",
+        copyText: "कोड कॉपी",
+        waText: "व्हॉट्सॲप",
+        guideTitle: "ResearchAyu क्लिनिक स्टाफसाठी सूचना",
+        readyBadge: "1-क्लिक तयार",
+        steps: [
+          `कॉल फॉरवर्डिंग सुरू करण्यासाठी हिरव्या <strong>फॉरवर्डिंग सुरू करा</strong> बटनावर टॅप करा.`,
+          `कॉल फॉरवर्डिंग बंद करण्यासाठी लाल <strong>फॉरवर्डिंग बंद करा (##61#)</strong> बटनावर टॅप करा.`,
+          `फोन डायलर उघडल्यावर हिरवे <strong>Call (कॉल)</strong> बटण दाबून खात्री करा.`
+        ],
+        lastActionLabel: "शेवटची कृती:",
+        readyText: "सुरू करण्यासाठी तयार",
+        toastActivate: "डायलर उघडत आहे — सुरू करण्यासाठी कॉल दाबा",
+        toastOff: "डायलर उघडत आहे — बंद करण्यासाठी कॉल दाबा",
+        toastStatus: "स्टेटस तपासण्यासाठी कॉल बटण दाबा",
+        toastCopied: (c) => `कोड कॉपी झाला: ${c}`,
+        qrTitle: "स्टाफच्या फोनवर उघडण्यासाठी स्कॅन करा",
+        qrSub: "दुसऱ्या स्टाफच्या फोनच्या कॅमेऱ्याने स्कॅन करा",
+        qrTarget: "नंबर:",
+        qrCloseBtn: "बंद करा",
+        logActivate: "सुरू केले (*61*)",
+        logOff: "बंद केले (##61#)",
+        logStatus: "स्टेटस तपासला (*#61#)"
+      }
+    };
+
+    const activateBtn = document.getElementById("activateBtn");
+    const deactivateBtn = document.getElementById("deactivateBtn");
+    const statusBtn = document.getElementById("statusBtn");
+    const activeCodeDisplay = document.getElementById("activeCodeDisplay");
+    const delayTag = document.getElementById("delayTag");
+    const lastActionText = document.getElementById("lastActionText");
+    const langGlider = document.getElementById("langGlider");
+    const delayGlider = document.getElementById("delayGlider");
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function renderLastAction() {
+      const t = i18n[currentLang];
+      if (lastActionData && lastActionData.key && t[lastActionData.key]) {
+        lastActionText.textContent = `${t[lastActionData.key]} (${lastActionData.time})`;
+      } else {
+        lastActionText.textContent = t.readyText;
+      }
+    }
+
+    function logAction(actionKey) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      lastActionData = { key: actionKey, time: timeStr };
+      renderLastAction();
+      try {
+        localStorage.setItem("clinic_cf_action_obj", JSON.stringify(lastActionData));
+      } catch (e) {}
+    }
+
+    function encodeTel(mmi) {
+      return "tel:" + mmi.replace(/#/g, "%23");
+    }
+
+    function updateCodes() {
+      const t = i18n[currentLang];
+      const activateMmi = currentDelay === "default"
+        ? `*61*${TARGET_NUMBER}#`
+        : `*61*${TARGET_NUMBER}*11*${currentDelay}#`;
+
+      if (currentDelay !== "default") {
+        activeCodeDisplay.innerHTML =
+          `<span class="mmi-sym">*61*</span><span class="mmi-num">${TARGET_NUMBER}</span><span class="mmi-sym">*11*${currentDelay}#</span>`;
+      } else {
+        activeCodeDisplay.innerHTML =
+          `<span class="mmi-sym">*61*</span><span class="mmi-num">${TARGET_NUMBER}</span><span class="mmi-sym">#</span>`;
+      }
+
+      delayTag.textContent = currentDelay === "default" ? t.delayDefaultText : t.delaySecText(currentDelay);
+      activateBtn.href = encodeTel(activateMmi);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+
+      const langIdxMap = { en: 0, hi: 1, mr: 2 };
+      langGlider.style.transform = `translateX(${(langIdxMap[lang] || 0) * 100}%)`;
+
+      document.querySelectorAll(".lang-opt").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.getElementById("appTitle").textContent = t.appTitle;
+      document.getElementById("appSubtitle").textContent = t.appSubtitle;
+      document.getElementById("targetLabel").textContent = t.targetLabel;
+      document.getElementById("verifiedText").textContent = t.verifiedText;
+      document.getElementById("flowSource").textContent = t.flowSource;
+      document.getElementById("flowModeBadge").textContent = t.flowModeBadge;
+      document.getElementById("delayLabel").textContent = t.delayLabel;
+      document.getElementById("delayDef").textContent = t.delayDef;
+      document.getElementById("delay10").textContent = t.delay10;
+      document.getElementById("delay15").textContent = t.delay15;
+      document.getElementById("delay30").textContent = t.delay30;
+      document.getElementById("activateTitle").textContent = t.activateTitle;
+      document.getElementById("dialOnText").textContent = t.dialOnText;
+      document.getElementById("turnOffTitle").textContent = t.turnOffTitle;
+      document.getElementById("dialOffText").textContent = t.dialOffText;
+      document.getElementById("statusText").textContent = t.statusText;
+      document.getElementById("copyText").textContent = t.copyText;
+      document.getElementById("waText").textContent = t.waText;
+      document.getElementById("guideTitle").textContent = t.guideTitle;
+      document.getElementById("readyBadge").textContent = t.readyBadge;
+      document.getElementById("lastActionLabel").textContent = t.lastActionLabel;
+      document.getElementById("qrTitle").textContent = t.qrTitle;
+      document.getElementById("qrSub").textContent = t.qrSub;
+      document.getElementById("qrTarget").textContent = t.qrTarget;
+      document.getElementById("qrCloseBtn").textContent = t.qrCloseBtn;
+
+      const stepsList = document.getElementById("stepsList");
+      stepsList.innerHTML = t.steps
+        .map((s, idx) => `<li><span class="step-badge">0${idx + 1}</span><span>${s}</span></li>`)
+        .join("");
+
+      try {
+        localStorage.setItem("clinic_cf_lang", lang);
+      } catch (e) {}
+
+      renderLastAction();
+      updateCodes();
+    }
+
+    document.querySelectorAll(".lang-opt").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".delay-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".delay-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentDelay = pill.dataset.sec;
+        delayGlider.style.transform = `translateX(${Number(pill.dataset.idx) * 100}%)`;
+        updateCodes();
+      });
+    });
+
+    activateBtn.addEventListener("click", () => {
+      logAction("logActivate");
+      showToast(i18n[currentLang].toastActivate);
+    });
+
+    deactivateBtn.addEventListener("click", () => {
+      logAction("logOff");
+      showToast(i18n[currentLang].toastOff);
+    });
+
+    statusBtn.addEventListener("click", () => {
+      logAction("logStatus");
+      showToast(i18n[currentLang].toastStatus);
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      const code = activeCodeDisplay.textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast(i18n[currentLang].toastCopied(code));
+      } catch (err) {
+        showToast(`Code: ${code}`);
+      }
+    });
+
+    document.getElementById("waShareBtn").addEventListener("click", () => {
+      const pageUrl = window.location.href;
+      const text = `🏥 *ResearchAyu Call Forwarding Link | SAGAR VISHWAKARMA (IT Department)*\n\nकॉल फॉरवर्डिंग (8425861010 - No Answer) चालू या बंद करने के लिए नीचे दिए लिंक पर क्लिक करें:\n${pageUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIconSun = document.getElementById("themeIconSun");
+    const themeIconMoon = document.getElementById("themeIconMoon");
+    const metaThemeColor = document.getElementById("metaThemeColor");
+
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", nextTheme);
+      themeIconSun.style.display = isDark ? "none" : "block";
+      themeIconMoon.style.display = isDark ? "block" : "none";
+      metaThemeColor.setAttribute("content", isDark ? "#e6eeff" : "#070d19");
+    });
+
+    const qrModal = document.getElementById("qrModal");
+    const qrImg = document.getElementById("qrImg");
+    document.getElementById("qrOpenBtn").addEventListener("click", () => {
+      const url = encodeURIComponent(window.location.href);
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
+      qrModal.classList.add("open");
+    });
+    document.getElementById("qrCloseBtn").addEventListener("click", () => {
+      qrModal.classList.remove("open");
+    });
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.remove("open");
+    });
+
+    try {
+      const savedObj = localStorage.getItem("clinic_cf_action_obj");
+      if (savedObj) {
+        const parsed = JSON.parse(savedObj);
+        if (parsed && parsed.key !== "logOffAll") lastActionData = parsed;
+      }
+      const savedLang = localStorage.getItem("clinic_cf_lang");
+      if (savedLang && i18n[savedLang]) currentLang = savedLang;
+    } catch (e) {}
+
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
